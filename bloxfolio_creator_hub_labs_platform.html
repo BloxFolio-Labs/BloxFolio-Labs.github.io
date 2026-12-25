@@ -1,0 +1,3352 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloxFolio — Modern Creator Hub & BloxFolio Labs</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons, DOMPurify, GSAP + ScrollTrigger + Flip, Lenis, Prism.js -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-lua.min.js" defer></script>
+
+  <style>
+    /* ========================================================================
+       1. DESIGN TOKENS — MODERN CLEAN CREATOR HUB
+       ======================================================================== */
+    :root {
+      --accent-public: #2563EB;
+      --accent-public-hover: #1D4ED8;
+      --accent-public-soft: rgba(37, 99, 235, 0.14);
+      --accent-public-border: rgba(59, 130, 246, 0.36);
+
+      --accent-labs: #F59E0B;
+      --accent-labs-hover: #D97706;
+      --accent-labs-soft: rgba(245, 158, 11, 0.14);
+      --accent-labs-border: rgba(245, 158, 11, 0.38);
+
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+
+      --radius-card: 16px;
+      --radius-input: 12px;
+      --radius-pill: 999px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --nav-height: 68px;
+      --container-max: 1280px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Dark Mode (Warm Charcoal — Modern Clean Creator Hub) */
+      --bg: #121418;
+      --bg-subtle: #16191F;
+      --surface: #1A1D24;
+      --surface-elevated: #222630;
+      --surface-glass: rgba(18, 20, 24, 0.86);
+      --border: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.12);
+      --text-primary: #F3F4F6;
+      --text-secondary: #A1A7B3;
+      --text-muted: #717886;
+      --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.18);
+      --shadow-float: 0 28px 64px -16px rgba(0, 0, 0, 0.56);
+      --skeleton-base: #1A1D24;
+      --skeleton-shine: #252A34;
+      --code-bg: #0E1015;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --bg-subtle: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-elevated: #F1F5F9;
+      --surface-glass: rgba(248, 250, 252, 0.88);
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      --shadow-float: 0 24px 60px -16px rgba(15, 23, 42, 0.16);
+      --skeleton-base: #E2E8F0;
+      --skeleton-shine: #F1F5F9;
+      --code-bg: #0F172A;
+      --accent-public-soft: rgba(37, 99, 235, 0.09);
+      --accent-labs-soft: rgba(245, 158, 11, 0.12);
+    }
+
+    /* ========================================================================
+       2. RESET & BASE
+       ======================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 15px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    img, svg { display: block; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+    .lucide { width: 18px; height: 18px; stroke-width: 1.5; flex-shrink: 0; }
+    .lucide-sm { width: 15px; height: 15px; }
+    .lucide-xs { width: 13px; height: 13px; }
+    .lucide-lg { width: 22px; height: 22px; }
+
+    #app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transform-origin: center top;
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.35s ease, filter 0.35s ease;
+    }
+    body.drawer-open, body.modal-open { overflow: hidden; }
+    body.drawer-open #app-shell {
+      transform: scale(0.985);
+      opacity: 0.72;
+      filter: blur(1.5px);
+      pointer-events: none;
+    }
+    body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    main { flex: 1; padding-top: calc(var(--nav-height) + 22px); padding-bottom: 64px; }
+
+    /* ========================================================================
+       3. NAVBAR & BRANDING
+       ======================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-height);
+      z-index: 60;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; cursor: pointer; }
+    .brand-mark {
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      background: #1A56F0;
+      color: #fff;
+      display: grid; place-items: center;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.34);
+    }
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.66rem; font-weight: 700; color: var(--accent-labs); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.87rem; font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text-primary); background: var(--surface-elevated); }
+    .nav-link.active { color: var(--accent-public); background: var(--accent-public-soft); }
+    .nav-link.nav-staff { color: var(--accent-labs); }
+    .nav-link.nav-staff.active { background: var(--accent-labs-soft); color: var(--accent-labs); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      position: relative;
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      display: grid; place-items: center;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { color: var(--text-primary); border-color: var(--border-strong); background: var(--surface-elevated); }
+    .notif-badge {
+      position: absolute; top: -4px; right: -4px;
+      min-width: 17px; height: 17px; padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent-labs); color: #0F172A;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.65rem; font-weight: 700;
+      display: grid; place-items: center;
+      border: 2px solid var(--bg);
+    }
+
+    .mobile-menu-btn { display: none; }
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-height); left: 0; right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px 20px;
+      z-index: 59;
+      flex-direction: column; gap: 6px;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      box-shadow: var(--shadow-float);
+    }
+    .mobile-nav.open { display: flex; }
+
+    /* ========================================================================
+       4. BUTTONS, BADGES, CARDS & FORMS
+       ======================================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 0.87rem; font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.2s var(--ease-out-expo);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-lg { padding: 12px 22px; font-size: 0.95rem; border-radius: 12px; }
+    .btn-primary {
+      background: var(--accent-public); color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.26);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-public-hover); transform: translateY(-1px); }
+    .btn-labs {
+      background: var(--accent-labs); color: #0F172A; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.22);
+    }
+    .btn-labs:hover:not(:disabled) { background: var(--accent-labs-hover); transform: translateY(-1px); }
+    .btn-surface { background: var(--surface); border-color: var(--border); color: var(--text-primary); }
+    .btn-surface:hover:not(:disabled) { background: var(--surface-elevated); border-color: var(--border-strong); }
+    .btn-danger { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.35); color: #F87171; }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.22); }
+    .btn-success { background: var(--success-soft); border-color: rgba(16, 185, 129, 0.35); color: #34D399; }
+    .btn-warn { background: var(--warn-soft); border-color: var(--accent-labs-border); color: var(--accent-labs); }
+    .btn-ghost { color: var(--text-secondary); padding: 7px 10px; }
+    .btn-ghost:hover:not(:disabled) { color: var(--text-primary); background: var(--surface-elevated); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-public { background: var(--accent-public-soft); color: #60A5FA; border-color: var(--accent-public-border); }
+    html[data-theme="light"] .badge-public { color: var(--accent-public); }
+    .badge-labs { background: var(--accent-labs-soft); color: var(--accent-labs); border-color: var(--accent-labs-border); }
+    .badge-success { background: var(--success-soft); color: #34D399; border-color: rgba(16, 185, 129, 0.3); }
+    html[data-theme="light"] .badge-success { color: #059669; }
+    .badge-danger { background: var(--danger-soft); color: #F87171; border-color: rgba(239, 68, 68, 0.3); }
+    html[data-theme="light"] .badge-danger { color: #DC2626; }
+    .badge-warn { background: var(--warn-soft); color: var(--accent-labs); border-color: var(--accent-labs-border); }
+    .badge-info { background: var(--info-soft); color: #38BDF8; border-color: rgba(56, 189, 248, 0.3); }
+    html[data-theme="light"] .badge-info { color: #0284C7; }
+    .badge-neutral { background: var(--surface-elevated); color: var(--text-secondary); border-color: var(--border); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+    .card-pad { padding: 22px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-input);
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent-public);
+      box-shadow: 0 0 0 3px var(--accent-public-soft);
+    }
+    .textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap .input-icon { position: absolute; left: 12px; color: var(--text-muted); pointer-events: none; }
+    .input-wrap .input { padding-left: 38px; }
+
+    /* ========================================================================
+       5. HERO, PILL FILTERS & SPONSOR BANNER
+       ======================================================================== */
+    .hero {
+      position: relative;
+      padding: 36px 0 28px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .hero-glow {
+      position: absolute; top: -140px; left: 50%; transform: translateX(-50%);
+      width: 820px; height: 380px;
+      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.12), transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .hero-glow-amber {
+      position: absolute; top: -60px; right: 6%;
+      width: 340px; height: 240px;
+      background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.08), transparent 72%);
+      pointer-events: none; z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+    .hero-top-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .slot-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 12px; border-radius: var(--radius-pill);
+      background: var(--success-soft); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34D399; font-size: 0.76rem; font-weight: 700;
+    }
+    html[data-theme="light"] .slot-pill { color: #059669; }
+    .slot-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--success); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22); }
+    .hero-title {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 12px;
+    }
+    .hero-title .accent-cobalt { color: var(--accent-public); }
+    .hero-title .accent-amber { color: var(--accent-labs); }
+    .hero-desc { font-size: 1rem; color: var(--text-secondary); max-width: 640px; margin-bottom: 20px; }
+    .hero-search-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero-search { flex: 1; min-width: 240px; max-width: 440px; }
+
+    .pill-bar {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--surface); border: 1px solid var(--border);
+      overflow-x: auto; max-width: 100%; scrollbar-width: none;
+    }
+    .pill-bar::-webkit-scrollbar { display: none; }
+    .pill-indicator {
+      position: absolute; top: 4px; left: 4px; height: calc(100% - 8px);
+      border-radius: var(--radius-pill); background: var(--accent-public);
+      z-index: 0; pointer-events: none; transition: transform 0.35s var(--ease-out-expo), width 0.35s var(--ease-out-expo);
+    }
+    .pill-btn {
+      position: relative; z-index: 1;
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      font-size: 0.83rem; font-weight: 600; color: var(--text-secondary);
+      white-space: nowrap; transition: color 0.2s ease;
+    }
+    .pill-btn:hover { color: var(--text-primary); }
+    .pill-btn.active { color: #FFFFFF; }
+
+    .sponsor-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 24px 28px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--accent-labs-border);
+      background: linear-gradient(125deg, var(--surface) 0%, rgba(245, 158, 11, 0.07) 100%);
+      box-shadow: var(--shadow-card);
+      margin: 28px 0; flex-wrap: wrap;
+    }
+
+    /* ========================================================================
+       6. GRIDS & WORK CARDS
+       ======================================================================== */
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 14px; margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .section-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.9rem; color: var(--text-secondary); }
+
+    .grid-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-public-border);
+      box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="light"] .work-card:hover { box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.14); }
+    .work-card.is-labs:hover { border-color: var(--accent-labs-border); }
+
+    .work-media { position: relative; aspect-ratio: 16 / 9; background: #161A22; overflow: hidden; }
+    .work-media img, .work-media canvas {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+    .work-card:hover .work-media img, .work-card:hover .work-media canvas { transform: scale(1.03); }
+    .work-media-top {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none;
+    }
+    .work-scrub-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .work-scrub-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent-public), var(--accent-labs));
+      transition: width 0.08s linear;
+    }
+    .work-scrub-meta {
+      position: absolute; bottom: 8px; right: 10px;
+      padding: 3px 8px; border-radius: 8px;
+      background: rgba(18, 20, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.68rem;
+      opacity: 0; transform: translateY(4px);
+      transition: all 0.2s ease; pointer-events: none;
+    }
+    .work-card:hover .work-scrub-meta { opacity: 1; transform: translateY(0); }
+
+    .work-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .work-title { font-size: 1.02rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+    .work-excerpt {
+      font-size: 0.84rem; color: var(--text-secondary);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .work-footer {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .creator-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+    .creator-link:hover { color: var(--accent-public); }
+    .avatar-sm { width: 26px; height: 26px; border-radius: 999px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-strong); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; }
+    .avatar-md { width: 44px; height: 44px; border-radius: 12px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-strong); display: grid; place-items: center; font-weight: 800; }
+    .avatar-lg { width: 76px; height: 76px; border-radius: 18px; overflow: hidden; flex-shrink: 0; border: 3px solid var(--surface); display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; box-shadow: var(--shadow-card); }
+    .avatar-sm img, .avatar-md img, .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+
+    .price-tag {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .filter-toolbar {
+      display: flex; flex-direction: column; gap: 14px; padding: 18px;
+      border-radius: var(--radius-card);
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+    .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* ========================================================================
+       7. PROFILE BANNER, EMPTY STATES, TREE & PRISM CODE
+       ======================================================================== */
+    .profile-banner {
+      height: 188px;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1E2538 0%, #24407A 52%, #5C3D1E 100%);
+    }
+    .profile-banner::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(59, 130, 246, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 82% 72%, rgba(245, 158, 11, 0.28) 0%, transparent 55%);
+    }
+    .profile-header-card { overflow: hidden; margin-bottom: 24px; }
+    .profile-header-body { padding: 0 24px 24px; margin-top: -36px; position: relative; z-index: 2; }
+
+    .empty-state {
+      padding: 46px 24px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      border: 1px dashed var(--border-strong); border-radius: var(--radius-card);
+      background: var(--surface);
+    }
+    .empty-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--accent-labs);
+    }
+
+    .explorer-tree {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px;
+      font-family: var(--font-sans); font-size: 0.82rem;
+      color: var(--text-primary); overflow-x: auto;
+    }
+    .tree-node { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; line-height: 1.4; white-space: nowrap; }
+    .tree-node:hover { background: var(--surface-elevated); }
+    .tree-type { margin-left: auto; padding-left: 14px; color: var(--text-muted); font-size: 0.72rem; font-weight: 500; }
+
+    .code-wrap { background: var(--code-bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: var(--font-sans); font-weight: 600; font-size: 0.76rem; color: #CBD5E1;
+    }
+    .code-pre {
+      padding: 16px; margin: 0; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.65;
+      color: #E2E8F0; max-height: 360px;
+    }
+    .token.comment { color: #64748B; font-style: italic; }
+    .token.keyword { color: #60A5FA; font-weight: 600; }
+    .token.string { color: #34D399; }
+    .token.number { color: #FBBF24; }
+    .token.function { color: #C084FC; }
+    .token.operator, .token.punctuation { color: #94A3B8; }
+    .token.boolean { color: #F472B6; }
+
+    /* ========================================================================
+       8. DRAWERS, MODALS, INSPECTOR MEDIA & LOADER
+       ======================================================================== */
+    .overlay-backdrop {
+      position: fixed; inset: 0; background: rgba(7, 10, 16, 0.68);
+      backdrop-filter: blur(4px); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+    }
+    .overlay-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: min(640px, 100vw); max-height: 100vh; max-height: 100dvh;
+      background: var(--surface); border-left: 1px solid var(--border);
+      z-index: 90; display: flex; flex-direction: column; overflow: hidden;
+      transform: translateX(102%); transition: transform 0.38s var(--ease-out-expo);
+      box-shadow: var(--shadow-float);
+    }
+    .drawer.drawer-sm { width: min(440px, 100vw); }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .drawer-body {
+      padding: 22px; overflow-y: auto; overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch; flex: 1; min-height: 0;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .drawer-body > * { flex-shrink: 0; }
+
+    .inspector-media {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      min-height: 180px; max-height: 280px; flex-shrink: 0;
+      border-radius: 14px; overflow: hidden; background: #161A22; border: 1px solid var(--border);
+    }
+    .inspector-media img, .inspector-media canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .modal-wrap {
+      position: fixed; inset: 0; z-index: 95;
+      display: grid; place-items: center; padding: 16px;
+      pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+    }
+    .modal-wrap.open { pointer-events: auto; opacity: 1; }
+    .modal-panel {
+      width: min(760px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
+      transform: translateY(14px) scale(0.98); transition: transform 0.3s var(--ease-out-expo);
+      box-shadow: var(--shadow-float);
+    }
+    .modal-panel.modal-lg { width: min(1000px, 100%); }
+    .modal-panel.modal-sm { width: min(460px, 100%); }
+    .modal-wrap.open .modal-panel { transform: translateY(0) scale(1); }
+    .modal-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 22px; overflow-y: auto; overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch; flex: 1; min-height: 0;
+    }
+    .modal-foot {
+      padding: 14px 22px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+      background: var(--bg-subtle); flex-shrink: 0;
+    }
+
+    #page-loader {
+      position: fixed; inset: 0; z-index: 120; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    #page-loader.active { opacity: 1; pointer-events: auto; }
+    .loader-inner { width: min(520px, 100%); display: flex; flex-direction: column; gap: 16px; }
+    .loader-status {
+      display: flex; justify-content: space-between;
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+      font-weight: 600; font-size: 0.82rem; color: var(--text-secondary);
+    }
+    .loader-bar { height: 4px; border-radius: 999px; background: var(--surface-elevated); overflow: hidden; }
+    .loader-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-public), var(--accent-labs)); }
+    .skeleton-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .skeleton-box {
+      height: 82px; border-radius: 12px;
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%; animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ai-spin { animation: spin 0.9s linear infinite; }
+
+    .site-footer {
+      border-top: 1px solid var(--border); padding: 26px 0;
+      background: var(--bg-subtle); font-size: 0.82rem; color: var(--text-muted);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .toast-stack {
+      position: fixed; bottom: 20px; right: 20px; z-index: 150;
+      display: flex; flex-direction: column; gap: 8px; max-width: min(390px, calc(100vw - 40px));
+    }
+    .toast {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px 15px;
+      border-radius: 12px; background: var(--surface); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float); font-size: 0.85rem; color: var(--text-primary);
+      animation: toastIn 0.28s var(--ease-out-expo);
+    }
+    .toast-success { border-color: rgba(16, 185, 129, 0.5); }
+    .toast-danger { border-color: rgba(239, 68, 68, 0.55); }
+    .toast-warn { border-color: var(--accent-labs-border); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .alert-box {
+      padding: 12px 14px; border-radius: 12px; font-size: 0.84rem;
+      display: flex; gap: 10px; align-items: flex-start; border: 1px solid transparent;
+    }
+    .alert-danger { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.4); color: #FCA5A5; }
+    html[data-theme="light"] .alert-danger { color: #B91C1C; }
+    .alert-warn { background: var(--warn-soft); border-color: var(--accent-labs-border); color: #FCD34D; }
+    html[data-theme="light"] .alert-warn { color: #92400E; }
+    .alert-info { background: var(--accent-public-soft); border-color: var(--accent-public-border); color: #93C5FD; }
+    html[data-theme="light"] .alert-info { color: #1E40AF; }
+
+    .conn-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 0.74rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .conn-pill.is-online { border-color: rgba(16, 185, 129, 0.4); color: #34D399; }
+    .conn-pill.is-local { border-color: var(--accent-labs-border); color: var(--accent-labs); }
+    .conn-pill.is-connecting { border-color: var(--accent-public-border); color: #60A5FA; }
+
+    .tax-box {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .tax-row { display: flex; justify-content: space-between; font-size: 0.87rem; gap: 12px; }
+    .tax-row.total { border-top: 1px solid var(--border); padding-top: 9px; margin-top: 4px; font-weight: 800; font-size: 0.96rem; }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong); border-radius: 14px; padding: 26px 20px;
+      text-align: center; background: var(--bg-subtle); cursor: pointer; transition: all 0.2s ease;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent-public); background: var(--accent-public-soft); }
+
+    .plan-card {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .plan-card.plan-pro { border-color: var(--accent-public-border); }
+    .plan-card.plan-partner { border-color: var(--accent-labs-border); }
+    .plan-card.plan-locked { opacity: 0.65; }
+    .plan-feat-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.8rem; color: var(--text-secondary); }
+    .plan-feat-list li { display: flex; gap: 8px; align-items: flex-start; }
+
+    .stepper { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .step-item { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+    .step-item.active { color: var(--accent-public); }
+    .step-item.done { color: var(--success); }
+    .step-num { width: 24px; height: 24px; border-radius: 999px; border: 1px solid currentColor; display: grid; place-items: center; font-size: 0.75rem; }
+    .step-line { flex: 1; height: 1px; background: var(--border-strong); }
+
+    .switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: var(--surface-elevated); border: 1px solid var(--border-strong);
+      border-radius: 999px; transition: 0.25s;
+    }
+    .switch-slider::before {
+      content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px;
+      background: var(--text-primary); border-radius: 999px; transition: 0.25s;
+    }
+    .switch input:checked + .switch-slider { background: var(--accent-public); border-color: var(--accent-public); }
+    .switch input:checked + .switch-slider::before { transform: translateX(18px); background: #fff; }
+
+    .gap-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .gap-list li {
+      padding: 10px 12px; border-radius: 10px; background: var(--bg-subtle);
+      border: 1px solid var(--border); font-size: 0.8rem; color: var(--text-secondary);
+      display: flex; gap: 9px; align-items: flex-start;
+    }
+
+    /* Express Order Reference Preview Card */
+    .ref-preview-card {
+      display: flex; gap: 14px; align-items: center; padding: 12px;
+      border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border);
+    }
+    .ref-thumb {
+      width: 128px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+      flex-shrink: 0; background: #161A22; border: 1px solid var(--border);
+    }
+    .ref-thumb img, .ref-thumb canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 520px) {
+      .ref-preview-card { flex-direction: column; align-items: stretch; }
+      .ref-thumb { width: 100%; }
+    }
+
+    /* Compact Utilities */
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 10px; }
+    .gap-3 { gap: 14px; }
+    .gap-4 { gap: 18px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .w-full { width: 100%; }
+    .text-sm { font-size: 0.87rem; }
+    .text-xs { font-size: 0.77rem; }
+    .text-muted { color: var(--text-muted); }
+    .text-sec { color: var(--text-secondary); }
+    .text-amber { color: var(--accent-labs); }
+    .text-cobalt { color: var(--accent-public); }
+    .text-danger { color: #F87171; }
+    .text-success { color: #34D399; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: grid; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .desktop-only { display: none !important; }
+      .hero { padding: 20px 0; }
+      .profile-header-body { padding: 0 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <div class="brand" id="brand-home-btn" role="button" tabindex="0">
+          <div class="brand-mark" aria-label="BloxFolio Logo">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="120" rx="26" fill="#1A56F0" />
+              <!-- Crane (Signal Amber) -->
+              <path d="M36 27L66 18L84 28L82 32L66 24L40 31L36 27Z" fill="#F59E0B" />
+              <rect x="61" y="23" width="7" height="22" rx="1" fill="#F59E0B" />
+              <path d="M55 31H63V42H57L55 31Z" fill="#F59E0B" />
+              <rect x="57.5" y="33.5" width="3.5" height="4.5" fill="#1A56F0" />
+              <path d="M74 31H81V39H74V31Z" fill="#F59E0B" />
+              <rect x="42" y="29" width="2.6" height="12" fill="#F59E0B" />
+              <path d="M43.3 39L37 47M43.3 39L49.5 47" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Lifted Block (White) -->
+              <rect x="34" y="45" width="18" height="18" rx="4" transform="rotate(14 43 54)" fill="#FFFFFF" />
+              <!-- Tilted Hollow Block (White) -->
+              <g transform="rotate(15 62 76)">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M38 52C38 48.686 40.686 46 44 46H82C86.418 46 90 49.582 90 54V92C90 96.418 86.418 100 82 100H46C41.582 100 38 96.418 38 92V52ZM56 64V82H72V64H56Z" fill="#FFFFFF" />
+                <!-- Top-left cutout to match lifted block -->
+                <rect x="34" y="42" width="20" height="20" fill="#1A56F0" />
+              </g>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">BloxFolio</span>
+            <span class="brand-sub">by BloxFolio Labs</span>
+          </div>
+        </div>
+        <nav class="nav-links" id="desktop-nav"></nav>
+        <div class="nav-actions">
+          <button class="btn btn-primary btn-sm desktop-only" id="btn-post-work">
+            <i data-lucide="plus" class="lucide-sm"></i><span>Post Work</span>
+          </button>
+          <button class="icon-btn" id="btn-mail" title="In-Web Mail & Tracking">
+            <i data-lucide="mail"></i>
+            <span class="notif-badge" id="mail-badge" style="display:none;">0</span>
+          </button>
+          <button class="icon-btn" id="btn-prefs" title="Pengaturan & Status">
+            <i data-lucide="sliders-horizontal"></i>
+          </button>
+          <button class="btn btn-surface btn-sm" id="btn-auth"></button>
+          <button class="icon-btn mobile-menu-btn" id="btn-mobile-menu" title="Menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobile-nav" data-lenis-prevent></div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <div class="container" id="view-container"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="badge badge-labs">
+            <i data-lucide="shield-check" class="lucide-xs"></i>
+            BloxFolio Labs
+          </span>
+          <span class="text-xs text-muted">Creator Hub Platform</span>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="conn-pill is-connecting" id="footer-conn-pill">Menghubungkan...</span>
+          <button class="text-xs font-semibold text-cobalt" id="footer-upgrade-btn">Plans & Upgrade</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PAGE LOADER -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-status">
+        <span id="loader-label">Memuat data...</span>
+        <span id="loader-pct">0%</span>
+      </div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loader-fill"></div></div>
+      <div class="skeleton-grid">
+        <div class="skeleton-box"></div><div class="skeleton-box"></div>
+        <div class="skeleton-box"></div><div class="skeleton-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY BACKDROP -->
+  <div class="overlay-backdrop" id="overlay-backdrop"></div>
+
+  <!-- DRAWERS -->
+  <aside class="drawer" id="drawer-inspector" data-lenis-prevent aria-label="Work Inspector">
+    <div class="drawer-head">
+      <div class="flex items-center gap-2" style="min-width:0;">
+        <i data-lucide="scan-eye" class="text-cobalt"></i>
+        <h3 id="inspector-title" style="font-size:1.05rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Work Inspector</h3>
+      </div>
+      <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="inspector-body" data-lenis-prevent></div>
+  </aside>
+
+  <aside class="drawer drawer-sm" id="drawer-mail" data-lenis-prevent aria-label="In-Web Mail">
+    <div class="drawer-head">
+      <div class="flex items-center gap-2">
+        <i data-lucide="inbox" class="text-amber"></i>
+        <h3 style="font-size:1.05rem;font-weight:700;">In-Web Mail & Tracking</h3>
+      </div>
+      <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="mail-body" data-lenis-prevent></div>
+  </aside>
+
+  <aside class="drawer drawer-sm" id="drawer-prefs" data-lenis-prevent aria-label="Preferences">
+    <div class="drawer-head">
+      <div class="flex items-center gap-2">
+        <i data-lucide="settings-2" class="text-cobalt"></i>
+        <h3 style="font-size:1.05rem;font-weight:700;">Preferences & Status</h3>
+      </div>
+      <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="prefs-body" data-lenis-prevent></div>
+  </aside>
+
+  <!-- MODALS -->
+  <div class="modal-wrap" id="modal-post" data-lenis-prevent>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="flex items-center gap-2">
+          <i data-lucide="upload-cloud" class="text-cobalt"></i>
+          <h3 style="font-size:1.05rem;font-weight:700;">Post Work — Zero-Trust Upload</h3>
+        </div>
+        <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="post-body" data-lenis-prevent></div>
+      <div class="modal-foot" id="post-foot"></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="modal-upgrade" data-lenis-prevent>
+    <div class="modal-panel modal-lg">
+      <div class="modal-head">
+        <div class="flex items-center gap-2">
+          <i data-lucide="crown" class="text-amber"></i>
+          <h3 style="font-size:1.05rem;font-weight:700;">Upgrade Tier — Subscription & Lifetime</h3>
+        </div>
+        <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="upgrade-body" data-lenis-prevent></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="modal-login" data-lenis-prevent>
+    <div class="modal-panel modal-sm">
+      <div class="modal-head">
+        <div class="flex items-center gap-2">
+          <i data-lucide="log-in" class="text-cobalt"></i>
+          <h3 style="font-size:1.05rem;font-weight:700;">Sign In Roblox UserId</h3>
+        </div>
+        <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="login-body" data-lenis-prevent></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="modal-checkout" data-lenis-prevent>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="flex items-center gap-2">
+          <i data-lucide="credit-card" class="text-amber"></i>
+          <h3 style="font-size:1.05rem;font-weight:700;">Guided 3-Step Commission Checkout</h3>
+        </div>
+        <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="checkout-body" data-lenis-prevent></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="modal-report" data-lenis-prevent>
+    <div class="modal-panel modal-sm">
+      <div class="modal-head">
+        <div class="flex items-center gap-2">
+          <i data-lucide="flag" class="text-danger"></i>
+          <h3 style="font-size:1.05rem;font-weight:700;">Laporkan Karya</h3>
+        </div>
+        <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="report-body" data-lenis-prevent></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="modal-confirm" data-lenis-prevent>
+    <div class="modal-panel modal-sm">
+      <div class="modal-head">
+        <h3 id="confirm-title" style="font-size:1rem;font-weight:700;">Konfirmasi</h3>
+        <button class="icon-btn" data-close-overlay><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="confirm-body" data-lenis-prevent></div>
+      <div class="modal-foot">
+        <button class="btn btn-surface btn-sm" data-close-overlay>Batal</button>
+        <button class="btn btn-danger btn-sm" id="confirm-accept">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module">
+    /* ========================================================================
+       1. CONSTANTS, ZERO-TRUST RULES & REALISTIC PRICING
+       ======================================================================== */
+    const FOUNDER_ID = '10599027811';
+    const GEMINI_API_KEY = ''; // Diisi melalui backend proxy atau environment server saat produksi
+    const GEMINI_MODEL = 'gemini-3-flash-preview';
+    const ALLOWED_EXT = ['.webp', '.png', '.jpg', '.mp4', '.webm', '.luau', '.lua', '.md'];
+    const BLOCKED_EXT = ['.rbxl', '.rbxm', '.exe', '.zip', '.rar', '.svg'];
+    const TIER_RANK = { starter: 0, plus: 1, pro: 2, partner: 3 };
+    const TIER_QUOTAS = {
+      starter: { files: 4, mb: 15, pins: 0, canCommission: false },
+      plus: { files: 8, mb: 30, pins: 0, canCommission: false },
+      pro: { files: 12, mb: 60, pins: 1, canCommission: true },
+      partner: { files: 24, mb: 150, pins: 3, canCommission: true }
+    };
+    const PLANS = [
+      { id: 'starter', name: 'Starter', subPrice: 0, lifePrice: 0, badge: 'Gratis', features: [
+        { type: 'bolt', text: 'Publikasi karya Showcase & Free / Open-Source' },
+        { type: 'bolt', text: 'Kuota 4 file / 15 MB per postingan' },
+        { type: 'bolt', text: 'Live Luau Code Inspector & Copy' }
+      ]},
+      { id: 'plus', name: 'Plus', subPrice: 150, lifePrice: 1200, badge: 'Creator', features: [
+        { type: 'bolt', text: 'Tautan sosial di halaman Profil' },
+        { type: 'bolt', text: 'Kuota 8 file / 30 MB per postingan' },
+        { type: 'star', text: 'Prioritas moderasi di atas Reguler' }
+      ]},
+      { id: 'pro', name: 'Creator Pro', subPrice: 350, lifePrice: 2800, badge: 'Populer', features: [
+        { type: 'bolt', text: 'Akses listing Open for Commission' },
+        { type: 'bolt', text: 'Pin 1 karya unggulan di Profil' },
+        { type: 'star', text: 'Kuota ekstra 12 foto / 60 MB + Fast-Track' },
+        { type: 'star', text: 'Slot Spotlight Bulanan' }
+      ]},
+      { id: 'partner', name: 'Studio Partner', subPrice: 850, lifePrice: 6800, badge: 'Studio', features: [
+        { type: 'bolt', text: 'Banner profil kustom & Pin 3 karya' },
+        { type: 'bolt', text: 'Akses listing Open for Commission' },
+        { type: 'star', text: 'Kuota 24 file / 150 MB + Fast-Track' },
+        { type: 'star', text: 'Prioritas utama kurasi BloxFolio Labs' }
+      ]}
+    ];
+
+    /* ========================================================================
+       2. REACTIVE APPLICATION STATE (ZERO FAKE SEED DATA)
+       ======================================================================== */
+    const state = {
+      prefs: { theme: 'dark', lang: 'id', currency: 'robux', reducedMotion: false },
+      session: {
+        signedIn: false, userId: '', name: 'Guest', handle: '',
+        role: 'Guest', tier: 'starter', billing: 'none', avatarUrl: ''
+      },
+      studioConfig: {
+        universeId: 'none', groupId: 'none',
+        commissionSlotsOpen: 2, commissionSlotsTotal: 3,
+        paymentHubStatus: 'unconfigured',
+        liveGame: null,
+        customLogoDataUrl: ''
+      },
+      profiles: {},
+      works: [],
+      team: [],
+      reviews: [],
+      mail: [],
+      reports: [],
+      auditLog: [],
+      blacklistedIds: []
+    };
+
+    let cloudStatus = { state: 'local', label: 'Mode Memori Lokal' };
+    let db = null;
+    let auth = null;
+    let authUser = null;
+    let appId = 'bloxfolio-default';
+    let lenisInstance = null;
+    let currentRoute = 'home';
+    let currentRouteParam = null;
+    let showcaseFilter = { category: 'Semua', source: 'Semua', purpose: 'Semua', search: '' };
+    let homeCategory = 'Semua';
+    let mailFilter = 'Semua';
+    let mailSearch = '';
+    let activeModTab = 'queue';
+    let activeUpgradeBilling = 'sub';
+    let checkoutStep = 1;
+    let checkoutDraft = null;
+    let lastAiEstimate = null;
+    let lastCommissionDraft = { category: 'Full Systems', desc: '', offer: 500 };
+    let expressOrderRef = null;
+    let activeMailListRenderer = null;
+
+    /* ========================================================================
+       3. CLOUD DATABASE & AUTH LAYER (SAFE FALLBACK)
+       ======================================================================== */
+    const setConnStatus = (s, label) => {
+      cloudStatus = { state: s, label };
+      const pill = document.getElementById('footer-conn-pill');
+      if (pill) {
+        pill.className = `conn-pill is-${s}`;
+        pill.textContent = label;
+      }
+    };
+
+    let fbMods = null;
+    async function initCloud() {
+      const cfg = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+      if (!cfg) {
+        setConnStatus('local', 'Mode Memori Lokal (Tanpa Backend)');
+        return;
+      }
+      try {
+        setConnStatus('connecting', 'Menghubungkan Cloud...');
+        const [appM, authM, fsM] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+        ]);
+        fbMods = { ...fsM };
+        appId = typeof __app_id !== 'undefined' ? __app_id : 'bloxfolio-default';
+        const fbApp = appM.initializeApp(cfg);
+        auth = authM.getAuth(fbApp);
+        db = fsM.getFirestore(fbApp);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await authM.signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await authM.signInAnonymously(auth);
+        }
+        authUser = auth.currentUser;
+        setConnStatus('online', 'Cloud Real-Time Terhubung');
+        subscribeCollections();
+      } catch (_) {
+        db = null;
+        setConnStatus('local', 'Mode Memori Lokal (Offline)');
+      }
+    }
+
+    function pubCol(name) { return fbMods.collection(db, 'artifacts', appId, 'public', 'data', name); }
+    function pubDoc(name, id) { return fbMods.doc(db, 'artifacts', appId, 'public', 'data', name, id); }
+    function onSnapError() { return () => {}; }
+
+    function subscribeCollections() {
+      if (!db || !fbMods) return;
+      const { onSnapshot } = fbMods;
+      onSnapshot(pubDoc('config', 'studio'), (snap) => {
+        if (snap.exists()) {
+          Object.assign(state.studioConfig, snap.data());
+          applyBrandLogo();
+        }
+        if (currentRoute === 'games' || currentRoute === 'home' || currentRoute === 'commission') renderCurrentRoute(false);
+      }, onSnapError());
+      onSnapshot(pubCol('profiles'), (snap) => {
+        const next = {};
+        snap.docs.forEach((d) => { next[d.id] = { ...d.data(), userId: d.id }; });
+        state.profiles = next;
+      }, onSnapError());
+      onSnapshot(pubCol('works'), (snap) => {
+        state.works = snap.docs.map((d) => ({ ...d.data(), id: d.id }))
+          .sort((a, b) => (Number(b.createdAtMs) || 0) - (Number(a.createdAtMs) || 0));
+        if (currentRoute === 'home' || currentRoute === 'showcase' || currentRoute === 'profile' || currentRoute === 'moderator') renderCurrentRoute(false);
+      }, onSnapError());
+      onSnapshot(pubCol('team'), (snap) => {
+        state.team = snap.docs.map((d) => ({ ...d.data(), userId: d.id }));
+        if (currentRoute === 'team') renderCurrentRoute(false);
+      }, onSnapError());
+      onSnapshot(pubCol('reviews'), (snap) => {
+        state.reviews = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+        if (currentRoute === 'team') renderCurrentRoute(false);
+      }, onSnapError());
+      onSnapshot(pubCol('mail'), (snap) => {
+        const rawMail = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+        state.mail = dedupeMailItems(rawMail);
+        updateNavbar();
+        const mailDrawer = document.getElementById('drawer-mail');
+        if (mailDrawer && mailDrawer.classList.contains('open') && typeof activeMailListRenderer === 'function') {
+          activeMailListRenderer();
+        }
+      }, onSnapError());
+      onSnapshot(pubCol('reports'), (snap) => {
+        state.reports = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+        if (currentRoute === 'moderator') renderCurrentRoute(false);
+      }, onSnapError());
+      onSnapshot(pubCol('audit'), (snap) => {
+        state.auditLog = snap.docs.map((d) => ({ ...d.data(), id: d.id }))
+          .sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+      }, onSnapError());
+    }
+
+    async function cloudSet(colName, docId, patch) {
+      if (!db || !fbMods) return;
+      try {
+        await fbMods.setDoc(pubDoc(colName, docId), patch, { merge: true });
+      } catch (_) { /* ignore offline write errors */ }
+    }
+    async function logAudit(action) {
+      const entry = {
+        id: 'A-' + Date.now(), ts: Date.now(),
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+        actor: state.session.signedIn ? `${state.session.name} (${state.session.userId})` : 'Guest',
+        action: cleanText(action)
+      };
+      state.auditLog.unshift(entry);
+      await cloudSet('audit', entry.id, entry);
+    }
+
+    /* ========================================================================
+       4. GEMINI AI INTEGRATION + CALIBRATED PRICING + LOCAL AUDIT FALLBACK
+       ======================================================================== */
+    async function callGeminiJson(systemPrompt, userPrompt, schema) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+      const payload = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        generationConfig: { responseMimeType: 'application/json', responseSchema: schema }
+      };
+      const delays = [1000, 2000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.status === 401 || res.status === 403) {
+            const err = new Error(`HTTP_${res.status}`);
+            err.httpStatus = res.status;
+            throw err;
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!txt) throw new Error('Respon AI kosong');
+          return JSON.parse(txt);
+        } catch (err) {
+          if (err && (err.httpStatus === 401 || err.httpStatus === 403)) throw err;
+          if (attempt >= delays.length) throw err;
+          await new Promise((r) => setTimeout(r, delays[attempt]));
+        }
+      }
+    }
+
+    function calibrateAiPricing(category, rawPrice, rawDays) {
+      const cat = String(category || '');
+      let minP = 150, maxP = 6000, minD = 1, maxD = 7;
+      if (cat === 'UI & HUD' || cat === 'Asset Packs') {
+        minP = 150; maxP = 1200; minD = 1; maxD = 3;
+      } else if (cat === 'Maps & Builds') {
+        minP = 500; maxP = 8000; minD = 2; maxD = 10;
+      } else {
+        minP = 150; maxP = 6000; minD = 1; maxD = 7;
+      }
+      const roundedPrice = Math.round((Number(rawPrice) || minP) / 50) * 50;
+      return {
+        idealPriceRobux: Math.max(minP, Math.min(maxP, roundedPrice)),
+        estimatedDays: Math.max(minD, Math.min(maxD, Math.round(Number(rawDays) || minD)))
+      };
+    }
+
+    async function runAiQuoteEstimate(category, description) {
+      const systemPrompt = [
+        'Anda adalah Senior Roblox Technical Architect dan Estimator di BloxFolio Labs.',
+        'Hitung estimasi harga komisi dalam Robux (R$) dan durasi hari kerja SECARA REALISTIS sesuai pedoman pasar kreator berikut:',
+        '- Kategori UI & HUD / Asset Packs:',
+        '  * UI satuan / HUD sederhana: 150 R$ - 400 R$ (1-2 hari)',
+        '  * Paket UI lengkap dengan animasi: 450 R$ - 1.200 R$ (2-3 hari)',
+        '- Kategori Full Systems / Scripting:',
+        '  * Perbaikan bug / skrip ringan: 150 R$ - 500 R$ (1 hari)',
+        '  * Sistem satuan (Inventory, Hotbar, Shop, DataStore): 600 R$ - 2.000 R$ (2-4 hari)',
+        '  * Sistem kompleks (Kendaraan, Combat multi-modul): 2.500 R$ - 6.000 R$ (4-7 hari)',
+        '- Kategori Maps & Builds:',
+        '  * Lobby / map kecil: 500 R$ - 2.500 R$ (2-4 hari)',
+        '  * Full environment / map besar: 3.000 R$ - 8.000 R$ (5-10 hari)',
+        'Pilih angka bulat kelipatan 50 R$ tepat di dalam rentang sub-kategori yang paling sesuai dengan brief klien.',
+        'Tentukan tingkat kompleksitas (Standard, Medium, High, atau Enterprise), daftar modul teknis, ringkasan cakupan bahasa Indonesia, dan catatan risiko teknis.'
+      ].join('\n');
+      const userPrompt = `Kategori: ${category}\nDeskripsi Brief Klien:\n${description}`;
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          idealPriceRobux: { type: 'INTEGER' },
+          estimatedDays: { type: 'INTEGER' },
+          complexity: { type: 'STRING' },
+          detectedModules: { type: 'ARRAY', items: { type: 'STRING' } },
+          scopeSummary: { type: 'STRING' },
+          riskNotes: { type: 'ARRAY', items: { type: 'STRING' } }
+        },
+        propertyOrdering: ['idealPriceRobux', 'estimatedDays', 'complexity', 'detectedModules', 'scopeSummary', 'riskNotes']
+      };
+      const out = await callGeminiJson(systemPrompt, userPrompt, schema);
+      const calibrated = calibrateAiPricing(category, out.idealPriceRobux, out.estimatedDays);
+      return {
+        idealPriceRobux: calibrated.idealPriceRobux,
+        estimatedDays: calibrated.estimatedDays,
+        complexity: cleanText(out.complexity || 'Medium'),
+        detectedModules: Array.isArray(out.detectedModules) ? out.detectedModules.map(cleanText).slice(0, 8) : [],
+        scopeSummary: cleanText(out.scopeSummary || ''),
+        riskNotes: Array.isArray(out.riskNotes) ? out.riskNotes.map(cleanText).slice(0, 5) : []
+      };
+    }
+
+    function runLocalHeuristicAudit(work) {
+      const code = String(work?.code || '');
+      let score = 96;
+      const flags = [];
+      if (/\b(getfenv|setfenv|loadstring)\s*\(/i.test(code)) {
+        score -= 40;
+        flags.push('Terdeteksi penggunaan getfenv/setfenv/loadstring yang berisiko eksekusi kode arbitrer.');
+      }
+      if (/\brequire\s*\(\s*\d+\s*\)/.test(code)) {
+        score -= 30;
+        flags.push('Terdeteksi require(AssetId) eksternal; pastikan tidak memuat backdoor tersembunyi.');
+      }
+      if (/HttpService|discord\.com\/api\/webhooks/i.test(code)) {
+        score -= 22;
+        flags.push('Terdeteksi akses HttpService / webhook eksternal.');
+      }
+      if (/while\s+true\s+do\b/i.test(code) && !/(task\.wait|wait)\s*\(/i.test(code)) {
+        score -= 18;
+        flags.push('Loop "while true do" tanpa jeda task.wait() berpotensi membekukan server.');
+      }
+      if (/OnServerEvent|OnServerInvoke/i.test(code) && !/(typeof|type)\s*\(/i.test(code)) {
+        score -= 10;
+        flags.push('Handler RemoteEvent/Function disarankan memvalidasi tipe argumen dari klien.');
+      }
+      if (/DataStoreService/i.test(code) && !/\bpcall\s*\(/i.test(code)) {
+        score -= 10;
+        flags.push('Operasi DataStore disarankan dibungkus pcall() untuk menangani error jaringan.');
+      }
+      if (code.trim().length > 0 && !code.includes('--!strict')) {
+        score -= 4;
+        flags.push('Tambahkan header "--!strict" untuk pemeriksaan tipe Luau yang lebih ketat.');
+      }
+      score = Math.max(0, Math.min(100, score));
+      return {
+        score,
+        source: 'Pemeriksaan Heuristik Lokal',
+        summary: flags.length
+          ? `Ditemukan ${flags.length} catatan keamanan/kualitas pada kode Luau (${work.codeFile || 'script.luau'}).`
+          : 'Tidak ditemukan pola berisiko umum pada pemeriksaan heuristik lokal.',
+        flags
+      };
+    }
+
+    async function runAiLuauAudit(work) {
+      const code = String(work?.code || '');
+      if (!code.trim()) return runLocalHeuristicAudit(work);
+      try {
+        const systemPrompt = 'Anda adalah Roblox Security Auditor di BloxFolio Labs. Audit kode Luau untuk mendeteksi backdoor (getfenv/setfenv/loadstring/require AssetId), penyalahgunaan HttpService, infinite loop tanpa task.wait, kurangnya validasi RemoteEvent, atau DataStore tanpa pcall. Berikan skor 0-100, ringkasan singkat bahasa Indonesia, dan daftar temuan.';
+        const schema = {
+          type: 'OBJECT',
+          properties: {
+            score: { type: 'INTEGER' },
+            summary: { type: 'STRING' },
+            flags: { type: 'ARRAY', items: { type: 'STRING' } }
+          },
+          propertyOrdering: ['score', 'summary', 'flags']
+        };
+        const out = await callGeminiJson(systemPrompt, `File: ${work.codeFile}\n\n${code.slice(0, 6000)}`, schema);
+        return {
+          score: Math.max(0, Math.min(100, Math.round(Number(out.score) || 80))),
+          source: 'Gemini AI Security Audit',
+          summary: cleanText(out.summary || 'Audit AI selesai.'),
+          flags: Array.isArray(out.flags) ? out.flags.map(cleanText).slice(0, 8) : []
+        };
+      } catch (err) {
+        if (err && (err.httpStatus === 401 || err.httpStatus === 403)) {
+          return runLocalHeuristicAudit(work);
+        }
+        return runLocalHeuristicAudit(work);
+      }
+    }
+
+    /* ========================================================================
+       5. HELPERS, SANITIZATION, FORMATTERS & DEDUPLICATION
+       ======================================================================== */
+    function cleanText(str) {
+      const s = String(str ?? '');
+      if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
+        return window.DOMPurify.sanitize(s, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] }).trim();
+      }
+      return s.replace(/[<>]/g, '').trim();
+    }
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs || {})) {
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'className') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'selected') node[k] = v;
+        else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+        else node.setAttribute(k, v === true ? '' : String(v));
+      }
+      const list = Array.isArray(children) ? children : [children];
+      for (const c of list) {
+        if (c === null || c === undefined || c === false) continue;
+        node.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+      }
+      return node;
+    }
+    function icon(name, cls = '') { return el('i', { 'data-lucide': name, className: cls }); }
+    function refreshIcons(root = document) {
+      try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons({ root }); } catch (_) {}
+    }
+    function isFounder() { return state.session.signedIn && String(state.session.userId) === FOUNDER_ID; }
+    function isStaff() { return isFounder() || state.session.role === 'Moderator'; }
+    function getProfile(userId) {
+      const uid = String(userId || '');
+      if (state.profiles[uid]) return state.profiles[uid];
+      if (uid === state.session.userId && state.session.signedIn) return { ...state.session };
+      return { userId: uid || '0', name: uid === FOUNDER_ID ? 'Founder BloxFolio' : `Creator #${uid || '0'}`, handle: '', tier: uid === FOUNDER_ID ? 'partner' : 'starter', role: uid === FOUNDER_ID ? 'Founder' : 'Creator', avatarUrl: '' };
+    }
+    function formatPrice(robux) {
+      const n = Math.round(Number(robux) || 0);
+      if (state.prefs.currency === 'usd') return `$${(n * 0.0035).toFixed(2)}`;
+      if (state.prefs.currency === 'idr') return `Rp ${Math.round(n * 55).toLocaleString('id-ID')}`;
+      return `${n.toLocaleString('id-ID')} R$`;
+    }
+    function genReceiptCode() { return `TRK-${Math.floor(1000 + Math.random() * 9000)}`; }
+
+    function dedupeMailItems(items) {
+      const byId = new Map();
+      for (const item of items || []) {
+        if (!item || !item.id) continue;
+        const prev = byId.get(item.id);
+        if (!prev) byId.set(item.id, item);
+        else if (prev.status === 'Completed' && item.status !== 'Completed') byId.set(item.id, { ...item, ...prev });
+        else byId.set(item.id, { ...prev, ...item });
+      }
+      const byReceipt = new Map();
+      const output = [];
+      for (const item of byId.values()) {
+        if (item.type === 'Commission' && item.receiptCode) {
+          const key = `${item.type}::${item.receiptCode}`;
+          const existing = byReceipt.get(key);
+          if (!existing) {
+            byReceipt.set(key, item);
+            output.push(item);
+          } else {
+            const preferNew = (item.status === 'Completed' && existing.status !== 'Completed')
+              || (item.status === existing.status && (Number(item.createdAtMs) || 0) >= (Number(existing.createdAtMs) || 0));
+            if (preferNew) {
+              const idx = output.indexOf(existing);
+              if (idx >= 0) output[idx] = item;
+              byReceipt.set(key, item);
+            }
+          }
+        } else {
+          output.push(item);
+        }
+      }
+      return output.sort((a, b) => (Number(b.createdAtMs) || 0) - (Number(a.createdAtMs) || 0));
+    }
+
+    function showToast(msg, type = 'info', iconName = 'info') {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      const t = el('div', { className: `toast toast-${type}` }, [
+        icon(iconName, type === 'danger' ? 'text-danger' : type === 'success' ? 'text-success' : type === 'warn' ? 'text-amber' : 'text-cobalt'),
+        el('span', { text: msg })
+      ]);
+      stack.appendChild(t);
+      refreshIcons(t);
+      setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 260); }, 3400);
+    }
+
+    function copyToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+        showToast('Berhasil disalin ke clipboard.', 'success', 'check');
+      } catch (_) {
+        showToast('Gagal menyalin teks.', 'danger', 'alert-circle');
+      }
+    }
+
+    function downloadDeliverableFile(fileName, content) {
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function getAvatarEl(profile, cls = 'avatar-sm') {
+      const wrap = el('div', { className: cls });
+      const initials = (profile?.name || 'BF').slice(0, 2).toUpperCase();
+      const isLabs = profile?.userId === FOUNDER_ID || profile?.role === 'Founder';
+      wrap.style.background = isLabs ? 'linear-gradient(135deg,#F59E0B,#B45309)' : 'linear-gradient(135deg,#2563EB,#1E40AF)';
+      wrap.style.color = '#FFFFFF';
+      if (profile?.avatarUrl && /^https?:\/\//.test(profile.avatarUrl)) {
+        const img = el('img', { src: profile.avatarUrl, alt: profile.name || 'Avatar' });
+        img.onerror = () => { wrap.textContent = initials; };
+        wrap.appendChild(img);
+      } else {
+        wrap.textContent = initials;
+      }
+      return wrap;
+    }
+
+    async function fetchRobloxUser(userId) {
+      const uid = String(userId).replace(/\D/g, '');
+      if (!uid) throw new Error('UserId tidak valid');
+      try {
+        const r = await fetch(`https://users.roblox.com/v1/users/${uid}`);
+        if (!r.ok) throw new Error('API Roblox diblokir/CORS');
+        const u = await r.json();
+        return { userId: uid, name: u.displayName || u.name || `User ${uid}`, handle: u.name ? `@${u.name}` : '', bio: u.description || '', avatarUrl: '' };
+      } catch (_) {
+        return { userId: uid, name: uid === FOUNDER_ID ? 'Founder BloxFolio' : `Roblox User ${uid}`, handle: `@user${uid}`, bio: '', avatarUrl: '' };
+      }
+    }
+
+    /* ========================================================================
+       6. MODERN COVER CANVAS & WORK CARD
+       ======================================================================== */
+    function drawBlueprintCover(canvas, work) {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(320, Math.round((rect.width || 480) * dpr));
+      const h = Math.max(180, Math.round((rect.height || 270) * dpr));
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      const isLabs = work.source && work.source.includes('BloxFolio Labs');
+
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      if (isLabs) {
+        bg.addColorStop(0, '#221E18'); bg.addColorStop(0.55, '#1B1E26'); bg.addColorStop(1, '#2D2214');
+      } else {
+        bg.addColorStop(0, '#181C26'); bg.addColorStop(0.55, '#1B2233'); bg.addColorStop(1, '#1A263E');
+      }
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      const orb1 = ctx.createRadialGradient(w * 0.22, h * 0.26, 0, w * 0.22, h * 0.26, w * 0.48);
+      orb1.addColorStop(0, isLabs ? 'rgba(245, 158, 11, 0.24)' : 'rgba(59, 130, 246, 0.24)');
+      orb1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = orb1; ctx.fillRect(0, 0, w, h);
+
+      const orb2 = ctx.createRadialGradient(w * 0.82, h * 0.78, 0, w * 0.82, h * 0.78, w * 0.45);
+      orb2.addColorStop(0, isLabs ? 'rgba(251, 191, 36, 0.14)' : 'rgba(99, 102, 241, 0.18)');
+      orb2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = orb2; ctx.fillRect(0, 0, w, h);
+
+      const cw = w * 0.72, ch = h * 0.48;
+      const cx = (w - cw) / 2, cy = (h - ch) / 2 + 4 * dpr;
+      ctx.save();
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(cx, cy, cw, ch, 14 * dpr);
+      else ctx.rect(cx, cy, cw, ch);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.04)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = Math.max(1, dpr * 0.8); ctx.stroke();
+      ctx.restore();
+
+      const catLabel = work.category || 'Creator Work';
+      const rawTitle = String(work.title || work.codeFile || 'Pratinjau Karya');
+      const shortTitle = rawTitle.length > 28 ? rawTitle.slice(0, 26) + '...' : rawTitle;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isLabs ? '#FBBF24' : '#93C5FD';
+      ctx.font = `600 ${Math.round(10.5 * dpr)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(catLabel, w / 2, h / 2 - 4 * dpr);
+      ctx.fillStyle = 'rgba(243, 244, 246, 0.92)';
+      ctx.font = `700 ${Math.round(13.5 * dpr)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(shortTitle, w / 2, h / 2 + 16 * dpr);
+    }
+
+    function createWorkCard(work) {
+      const isLabs = work.source && work.source.includes('BloxFolio Labs');
+      const author = getProfile(work.authorId);
+      const card = el('article', { className: `work-card reveal-item ${isLabs ? 'is-labs' : ''}` });
+      const media = el('div', { className: 'work-media' });
+      if (work.thumbnailDataUrl && /^data:image\//.test(work.thumbnailDataUrl)) {
+        media.appendChild(el('img', { src: work.thumbnailDataUrl, alt: work.title }));
+      } else {
+        const c = el('canvas');
+        media.appendChild(c);
+        requestAnimationFrame(() => drawBlueprintCover(c, work));
+      }
+      const scrubFill = el('div', { className: 'work-scrub-fill' });
+      const scrubMeta = el('div', { className: 'work-scrub-meta', text: 'Preview • 0:00' });
+      media.append(
+        el('div', { className: 'work-media-top' }, [
+          el('span', { className: isLabs ? 'badge badge-labs' : 'badge badge-neutral', text: isLabs ? 'Labs' : 'Community' }),
+          el('span', { className: work.purpose === 'Open for Commission' ? 'badge badge-public' : work.purpose === 'Free / Open-Source' ? 'badge badge-success' : 'badge badge-neutral', text: work.purpose })
+        ]),
+        el('div', { className: 'work-scrub-bar' }, [scrubFill]),
+        scrubMeta
+      );
+
+      let scrubRaf = null;
+      let pct = 0;
+      card.addEventListener('mouseenter', () => {
+        if (state.prefs.reducedMotion) return;
+        const step = () => {
+          pct = (pct + 0.8) % 100;
+          scrubFill.style.width = `${pct}%`;
+          scrubMeta.textContent = `Preview • 0:${String(Math.floor((pct / 100) * 18)).padStart(2, '0')}`;
+          scrubRaf = requestAnimationFrame(step);
+        };
+        scrubRaf = requestAnimationFrame(step);
+      });
+      card.addEventListener('mouseleave', () => {
+        if (scrubRaf) cancelAnimationFrame(scrubRaf);
+        pct = 0; scrubFill.style.width = '0%';
+      });
+
+      const body = el('div', { className: 'work-body' }, [
+        el('div', { className: 'flex items-center justify-between gap-2' }, [
+          el('span', { className: 'text-xs text-muted font-semibold', text: `${work.category} • ${work.id}` }),
+          el('span', { className: 'text-xs text-muted num', text: work.createdAt || '-' })
+        ]),
+        el('h3', { className: 'work-title', text: work.title }),
+        el('p', { className: 'work-excerpt', text: work.excerpt }),
+        el('div', { className: 'work-footer' }, [
+          el('button', {
+            className: 'creator-link',
+            onClick: (e) => { e.stopPropagation(); navigate(`profile/${author.userId}`); }
+          }, [getAvatarEl(author, 'avatar-sm'), el('span', { text: author.name })]),
+          work.priceRobux > 0 ? el('span', { className: 'price-tag', text: formatPrice(work.priceRobux) })
+                              : el('span', { className: 'text-xs text-muted', text: work.status || 'Approved' })
+        ])
+      ]);
+
+      card.append(media, body);
+      card.addEventListener('click', () => openWorkInspector(work.id));
+      return card;
+    }
+
+    /* ========================================================================
+       7. LENIS, NAVIGATION, LOADER & ROUTER
+       ======================================================================== */
+    function syncLenisLock() {
+      const hasOpen = document.querySelector('.drawer.open, .modal-wrap.open') !== null
+        || document.getElementById('mobile-nav')?.classList.contains('open');
+      if (lenisInstance) {
+        try { hasOpen ? lenisInstance.stop() : lenisInstance.start(); } catch (_) {}
+      }
+    }
+
+    function updateNavbar() {
+      const navItems = [
+        { route: 'home', label: 'Explore', icon: 'compass' },
+        { route: 'games', label: 'Games', icon: 'gamepad-2' },
+        { route: 'showcase', label: 'Showcase', icon: 'layout-grid' },
+        { route: 'commission', label: 'Commission', icon: 'briefcase' },
+        { route: 'team', label: 'Team', icon: 'users' }
+      ];
+      if (state.session.signedIn) navItems.push({ route: 'profile', label: 'Profil', icon: 'user' });
+      if (isStaff()) navItems.push({ route: 'moderator', label: 'Staff', icon: 'shield-alert', isStaff: true });
+
+      const desktop = document.getElementById('desktop-nav');
+      const mobile = document.getElementById('mobile-nav');
+      desktop.textContent = ''; mobile.textContent = '';
+      navItems.forEach((it) => {
+        const isActive = currentRoute === it.route;
+        const makeLink = () => el('a', {
+          href: `#${it.route}`,
+          className: `nav-link ${it.isStaff ? 'nav-staff' : ''} ${isActive ? 'active' : ''}`,
+          onClick: (e) => {
+            e.preventDefault();
+            if (it.route === 'commission') expressOrderRef = null;
+            document.getElementById('mobile-nav').classList.remove('open');
+            syncLenisLock();
+            navigate(it.route);
+          }
+        }, [icon(it.icon, 'lucide-sm'), el('span', { text: it.label })]);
+        desktop.appendChild(makeLink());
+        mobile.appendChild(makeLink());
+      });
+
+      const unread = dedupeMailItems(state.mail).filter((m) => (isFounder() || m.ownerId === state.session.userId) && (m.status === 'Pending' || m.status === 'Hold')).length;
+      const badge = document.getElementById('mail-badge');
+      badge.style.display = unread > 0 ? 'grid' : 'none';
+      badge.textContent = String(unread);
+
+      const authBtn = document.getElementById('btn-auth');
+      authBtn.textContent = '';
+      if (state.session.signedIn) {
+        authBtn.append(icon('user-check', 'lucide-sm'), el('span', { text: state.session.name.slice(0, 12) }));
+        authBtn.onclick = () => navigate(`profile/${state.session.userId}`);
+      } else {
+        authBtn.append(icon('log-in', 'lucide-sm'), el('span', { text: 'Sign In' }));
+        authBtn.onclick = () => openLoginModal();
+      }
+      refreshIcons(desktop); refreshIcons(mobile); refreshIcons(authBtn);
+    }
+
+    function navigate(path, skipLoader = false) {
+      const clean = String(path || 'home').replace(/^#/, '');
+      const [route, param] = clean.split('/');
+      const valid = ['home', 'games', 'showcase', 'commission', 'team', 'profile', 'moderator', '404'];
+      currentRoute = valid.includes(route) ? route : '404';
+      currentRouteParam = param || null;
+      try { if (window.location.hash !== `#${clean}`) window.location.hash = `#${clean}`; } catch (_) {}
+      updateNavbar();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
+      if (skipLoader || state.prefs.reducedMotion) {
+        renderCurrentRoute(false);
+        return;
+      }
+      const loader = document.getElementById('page-loader');
+      const fill = document.getElementById('loader-fill');
+      const pctEl = document.getElementById('loader-pct');
+      const routeLabels = { home: 'Explore', games: 'Games', showcase: 'Showcase', commission: 'Commission', team: 'Team', profile: 'Profil Kreator', moderator: 'Staff Workspace', '404': '404' };
+      document.getElementById('loader-label').textContent = `Memuat halaman ${routeLabels[currentRoute] || currentRoute}...`;
+      loader.classList.add('active');
+      fill.style.width = '0%'; pctEl.textContent = '0%';
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct = Math.min(100, pct + 28);
+        fill.style.width = `${pct}%`; pctEl.textContent = `${pct}%`;
+        if (pct >= 100) {
+          clearInterval(timer);
+          renderCurrentRoute(false);
+          setTimeout(() => loader.classList.remove('active'), 110);
+        }
+      }, 36);
+    }
+
+    function renderCurrentRoute(useAnim = true) {
+      const root = document.getElementById('view-container');
+      root.textContent = '';
+      if (currentRoute === 'home') renderHome(root);
+      else if (currentRoute === 'games') renderGames(root);
+      else if (currentRoute === 'showcase') renderShowcase(root);
+      else if (currentRoute === 'commission') renderCommission(root);
+      else if (currentRoute === 'team') renderTeam(root);
+      else if (currentRoute === 'profile') renderProfile(root, currentRouteParam);
+      else if (currentRoute === 'moderator') renderModerator(root);
+      else render404(root, currentRouteParam);
+      refreshIcons(root);
+      if (useAnim && window.gsap && !state.prefs.reducedMotion) {
+        try { gsap.from('.reveal-item', { opacity: 0, y: 14, duration: 0.42, stagger: 0.04, clearProps: 'transform,opacity' }); } catch (_) {}
+      }
+    }
+
+    /* ========================================================================
+       8. PAGE 1 — EXPLORE (#home)
+       ======================================================================== */
+    function renderHome(root) {
+      const searchIn = el('input', {
+        className: 'input',
+        placeholder: 'Cari sistem Luau, UI & HUD, maps, atau asset pack...',
+        value: showcaseFilter.search
+      });
+      searchIn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { showcaseFilter.search = cleanText(searchIn.value); navigate('showcase'); }
+      });
+
+      root.appendChild(el('section', { className: 'hero' }, [
+        el('div', { className: 'hero-glow' }),
+        el('div', { className: 'hero-glow-amber' }),
+        el('div', { className: 'hero-content' }, [
+          el('div', { className: 'hero-top-row' }, [
+            el('span', { className: 'badge badge-labs' }, [icon('sparkles', 'lucide-xs'), 'BloxFolio Labs • Creator Hub']),
+            el('span', { className: 'slot-pill' }, [
+              el('span', { className: 'slot-dot' }),
+              `Open • ${state.studioConfig.commissionSlotsOpen}/${state.studioConfig.commissionSlotsTotal} Slots`
+            ])
+          ]),
+          el('h1', { className: 'hero-title' }, [
+            'Etalase Sistem Roblox ',
+            el('span', { className: 'accent-cobalt', text: 'Siap Pakai' }),
+            ' & ',
+            el('span', { className: 'accent-amber', text: 'Terverifikasi' })
+          ]),
+          el('p', { className: 'hero-desc', text: 'Temukan arsitektur kode Luau utuh, antarmuka modern, dan layanan komisi transparan dari kreator pilihan serta studio resmi BloxFolio Labs.' }),
+          el('div', { className: 'hero-search-row' }, [
+            el('div', { className: 'input-wrap hero-search' }, [icon('search', 'input-icon lucide-sm'), searchIn]),
+            el('button', { className: 'btn btn-primary btn-lg', onClick: () => navigate('showcase') }, [icon('layout-grid', 'lucide-sm'), 'Jelajahi Showcase']),
+            el('button', { className: 'btn btn-surface btn-lg', onClick: () => openPostWorkModal() }, [icon('plus', 'lucide-sm'), 'Post Work'])
+          ])
+        ])
+      ]));
+
+      const categories = ['Semua', 'Full Systems', 'UI & HUD', 'Maps & Builds', 'Asset Packs'];
+      const pillBar = el('div', { className: 'pill-bar mb-4' });
+      const indicator = el('div', { className: 'pill-indicator' });
+      pillBar.appendChild(indicator);
+      const grid = el('div', { className: 'grid-works' });
+
+      const moveIndicator = (btn) => {
+        if (!btn) return;
+        indicator.style.width = `${btn.offsetWidth}px`;
+        indicator.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+      };
+      const fillGrid = () => {
+        grid.textContent = '';
+        const items = state.works.filter((w) => w.status === 'Approved' && (homeCategory === 'Semua' || w.category === homeCategory));
+        if (!items.length) {
+          grid.appendChild(el('div', { className: 'empty-state', style: 'grid-column:1/-1;' }, [
+            el('div', { className: 'empty-icon' }, [icon('folder-open', 'lucide-lg')]),
+            el('h3', { style: 'font-size:1.1rem;font-weight:700;', text: 'Belum Ada Karya yang Dipublikasikan' }),
+            el('p', { className: 'text-sm text-sec', text: 'Zero Fake Data aktif. Unggah karya pertama Anda melalui tombol + Post Work.' }),
+            el('button', { className: 'btn btn-primary btn-sm', onClick: () => openPostWorkModal() }, [icon('plus', 'lucide-xs'), 'Unggah Karya Pertama'])
+          ]));
+        } else {
+          items.slice(0, 6).forEach((w) => grid.appendChild(createWorkCard(w)));
+        }
+        refreshIcons(grid);
+      };
+
+      categories.forEach((cat) => {
+        const b = el('button', {
+          className: `pill-btn ${homeCategory === cat ? 'active' : ''}`,
+          text: cat,
+          onClick: () => {
+            homeCategory = cat;
+            pillBar.querySelectorAll('.pill-btn').forEach((x) => x.classList.toggle('active', x === b));
+            moveIndicator(b); fillGrid();
+          }
+        });
+        pillBar.appendChild(b);
+      });
+      requestAnimationFrame(() => moveIndicator(pillBar.querySelector('.pill-btn.active')));
+      root.append(pillBar, grid);
+      fillGrid();
+
+      const sponsor = el('div', { className: 'sponsor-banner reveal-item' }, [
+        el('div', { className: 'flex flex-col gap-2', style: 'max-width:680px;' }, [
+          el('div', { className: 'flex items-center gap-2 flex-wrap' }, [
+            el('span', { className: 'badge badge-labs' }, [icon('sparkles', 'lucide-xs'), 'BloxFolio Labs AI']),
+            el('span', { className: 'text-xs text-muted font-semibold', text: 'Mesin AI Aktif' })
+          ]),
+          el('h3', { style: 'font-size:1.15rem;font-weight:800;', text: 'Estimasi Harga & Audit Kode Luau Berbasis AI Nyata' }),
+          el('p', { className: 'text-sm text-sec', text: 'Dapatkan perhitungan rentang harga komisi realistis sesuai standar pasar kreator Roblox lengkap dengan kalkulator pajak Gamepass 30%.' })
+        ]),
+        el('button', { className: 'btn btn-labs', onClick: () => { expressOrderRef = null; navigate('commission'); } }, [icon('calculator', 'lucide-sm'), 'Hitung Estimasi AI'])
+      ]);
+      root.appendChild(sponsor);
+    }
+
+    /* ========================================================================
+       9. PAGE 2 — GAMES (#games)
+       ======================================================================== */
+    function renderGames(root) {
+      const cfg = state.studioConfig;
+      root.appendChild(el('div', { className: 'section-head' }, [
+        el('div', {}, [
+          el('h1', { className: 'section-title', text: 'Studio Games & Telemetry' }),
+          el('p', { className: 'section-sub', text: 'Metrik CCU & Visits hanya ditarik dari Roblox UniverseId resmi.' })
+        ]),
+        el('span', { className: 'badge badge-labs' }, [
+          icon('database', 'lucide-xs'),
+          `UniverseId: ${cfg.universeId} • GroupId: ${cfg.groupId}`
+        ])
+      ]));
+
+      if (cfg.universeId === 'none') {
+        root.appendChild(el('div', { className: 'empty-state reveal-item' }, [
+          el('div', { className: 'empty-icon' }, [icon('gamepad-2', 'lucide-lg')]),
+          el('span', { className: 'badge badge-warn', text: 'Belum terhubung (UniverseId & GroupId: none)' }),
+          el('h2', { style: 'font-size:1.3rem;font-weight:800;', text: 'Belum Ada Game Resmi yang Ditautkan' }),
+          el('p', { className: 'text-sm text-sec', style: 'max-width:520px;', text: 'Sesuai Kebijakan Zero Fake Data, tidak ada angka CCU atau Visits fiktif yang ditampilkan. Metrik resmi akan otomatis muncul setelah Founder menautkan UniverseId.' })
+        ]));
+      } else {
+        const g = cfg.liveGame || { playing: 0, visits: 0, favoritedCount: 0, name: `Universe #${cfg.universeId}` };
+        root.appendChild(el('div', { className: 'card card-pad flex-col gap-4 reveal-item' }, [
+          el('h2', { style: 'font-size:1.2rem;font-weight:800;', text: g.name }),
+          el('div', { className: 'grid-3' }, [
+            el('div', { className: 'tax-box' }, [
+              el('span', { className: 'text-xs text-muted', text: 'Active Players (CCU)' }),
+              el('span', { className: 'num font-bold text-success', style: 'font-size:1.6rem;', text: g.playing.toLocaleString('id-ID') })
+            ]),
+            el('div', { className: 'tax-box' }, [
+              el('span', { className: 'text-xs text-muted', text: 'Total Visits' }),
+              el('span', { className: 'num font-bold', style: 'font-size:1.6rem;', text: g.visits.toLocaleString('id-ID') })
+            ]),
+            el('div', { className: 'tax-box' }, [
+              el('span', { className: 'text-xs text-muted', text: 'Favorited' }),
+              el('span', { className: 'num font-bold text-amber', style: 'font-size:1.6rem;', text: g.favoritedCount.toLocaleString('id-ID') })
+            ])
+          ])
+        ]));
+      }
+
+      if (isFounder()) {
+        const uidInput = el('input', { className: 'input num', placeholder: 'UniverseId Roblox asli', value: cfg.universeId === 'none' ? '' : cfg.universeId });
+        const gidInput = el('input', { className: 'input num', placeholder: 'GroupId Roblox asli', value: cfg.groupId === 'none' ? '' : cfg.groupId });
+        root.appendChild(el('div', { className: 'card card-pad mt-6 flex-col gap-3' }, [
+          el('h3', { className: 'text-sm font-bold text-amber', text: 'Konfigurasi Founder — Tautkan ID Studio' }),
+          el('div', { className: 'grid-2' }, [uidInput, gidInput]),
+          el('button', {
+            className: 'btn btn-labs btn-sm', style: 'align-self:flex-start;',
+            onClick: async () => {
+              const u = cleanText(uidInput.value) || 'none';
+              const g = cleanText(gidInput.value) || 'none';
+              state.studioConfig.universeId = u;
+              state.studioConfig.groupId = g;
+              await cloudSet('config', 'studio', { universeId: u, groupId: g });
+              showToast('ID Studio diperbarui.', 'success', 'check');
+              renderCurrentRoute(false);
+            }
+          }, 'Simpan Konfigurasi')
+        ]));
+      }
+    }
+
+    /* ========================================================================
+       10. PAGE 3 — SHOWCASE (#showcase)
+       ======================================================================== */
+    function renderShowcase(root) {
+      const countBadge = el('span', { className: 'badge badge-neutral num' });
+      const grid = el('div', { className: 'grid-works' });
+
+      const catSel = el('select', { className: 'select' }, ['Semua', 'Full Systems', 'UI & HUD', 'Maps & Builds', 'Asset Packs'].map((x) => el('option', { value: x, text: `Kategori: ${x}`, selected: showcaseFilter.category === x })));
+      const srcSel = el('select', { className: 'select' }, ['Semua', 'Verified • BloxFolio Labs', 'Community'].map((x) => el('option', { value: x, text: `Sumber: ${x}`, selected: showcaseFilter.source === x })));
+      const purSel = el('select', { className: 'select' }, ['Semua', 'Showcase Only', 'Open for Commission', 'Free / Open-Source'].map((x) => el('option', { value: x, text: `Tujuan: ${x}`, selected: showcaseFilter.purpose === x })));
+      const searchEl = el('input', { className: 'input', placeholder: 'Cari judul atau deskripsi karya...', value: showcaseFilter.search });
+
+      const apply = () => {
+        showcaseFilter.category = catSel.value;
+        showcaseFilter.source = srcSel.value;
+        showcaseFilter.purpose = purSel.value;
+        showcaseFilter.search = cleanText(searchEl.value);
+        const q = showcaseFilter.search.toLowerCase();
+        const filtered = state.works.filter((w) => {
+          if (w.status !== 'Approved') return false;
+          if (showcaseFilter.category !== 'Semua' && w.category !== showcaseFilter.category) return false;
+          if (showcaseFilter.source !== 'Semua' && w.source !== showcaseFilter.source) return false;
+          if (showcaseFilter.purpose !== 'Semua' && w.purpose !== showcaseFilter.purpose) return false;
+          if (q && !`${w.title} ${w.excerpt} ${w.category} ${w.id}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        countBadge.textContent = `${filtered.length} Karya`;
+        grid.textContent = '';
+        if (!filtered.length) {
+          grid.appendChild(el('div', { className: 'empty-state', style: 'grid-column:1/-1;' }, [
+            el('div', { className: 'empty-icon' }, [icon('search-x', 'lucide-lg')]),
+            el('h3', { style: 'font-size:1.1rem;font-weight:700;', text: 'Tidak Ada Karya yang Cocok' }),
+            el('p', { className: 'text-sm text-sec', text: 'Ubah filter pencarian atau unggah karya baru lewat + Post Work.' })
+          ]));
+        } else {
+          filtered.forEach((w) => grid.appendChild(createWorkCard(w)));
+        }
+        refreshIcons(grid);
+      };
+
+      [catSel, srcSel, purSel].forEach((s) => s.addEventListener('change', apply));
+      searchEl.addEventListener('input', apply);
+
+      root.append(
+        el('div', { className: 'section-head' }, [
+          el('div', {}, [
+            el('h1', { className: 'section-title', text: 'Showcase Karya' }),
+            el('p', { className: 'section-sub', text: 'Filter berdasarkan kategori, sumber terverifikasi, dan ketersediaan komisi.' })
+          ]),
+          countBadge
+        ]),
+        el('div', { className: 'filter-toolbar' }, [
+          el('div', { className: 'input-wrap' }, [icon('search', 'input-icon lucide-sm'), searchEl]),
+          el('div', { className: 'grid-3' }, [catSel, srcSel, purSel])
+        ]),
+        grid
+      );
+      apply();
+    }
+
+    /* ========================================================================
+       11. PAGE 4 — COMMISSION (#commission) — EXPRESS ORDER & REAL AI
+       ======================================================================== */
+    function renderCommission(root, prefill = null) {
+      if (expressOrderRef) {
+        const ref = expressOrderRef;
+        const baseRobux = Math.max(150, Math.round(Number(ref.basePriceRobux) || 150));
+        const grossRobux = Math.ceil(baseRobux / 0.7);
+        const feeRobux = grossRobux - baseRobux;
+
+        root.appendChild(el('div', { className: 'section-head' }, [
+          el('div', {}, [
+            el('div', { className: 'flex items-center gap-2 flex-wrap mb-1' }, [
+              el('span', { className: 'badge badge-public' }, [icon('zap', 'lucide-xs'), 'Express Order']),
+              el('span', { className: 'badge badge-neutral', text: 'Tanpa Analisis AI Ulang' })
+            ]),
+            el('h1', { className: 'section-title', text: 'Pesan Serupa' }),
+            el('p', { className: 'section-sub', text: 'Harga dasar diambil otomatis dari karya referensi (minimum 150 R$). Tambahkan catatan jika perlu lalu langsung lanjut ke Checkout.' })
+          ]),
+          el('button', {
+            className: 'btn btn-surface btn-sm',
+            onClick: () => { expressOrderRef = null; navigate('commission', true); }
+          }, [icon('sparkles', 'lucide-xs'), 'Mode Estimasi AI Biasa'])
+        ]));
+
+        const refThumb = el('div', { className: 'ref-thumb' });
+        if (ref.thumbnailDataUrl && /^data:image\//.test(ref.thumbnailDataUrl)) {
+          refThumb.appendChild(el('img', { src: ref.thumbnailDataUrl, alt: ref.title }));
+        } else {
+          const c = el('canvas');
+          refThumb.appendChild(c);
+          requestAnimationFrame(() => drawBlueprintCover(c, { title: ref.title, category: ref.category, source: ref.source, codeFile: ref.codeFile }));
+        }
+
+        const noteInput = el('textarea', {
+          className: 'textarea',
+          placeholder: 'Catatan opsional (mis: penyesuaian warna UI, fitur tambahan kecil, atau target waktu pengerjaan)...'
+        });
+
+        const checkoutBtn = el('button', {
+          className: 'btn btn-primary btn-lg w-full',
+          onClick: () => {
+            if (!state.session.signedIn) {
+              showToast('Silakan Sign In terlebih dahulu sebelum lanjut ke Checkout.', 'warn', 'log-in');
+              openLoginModal();
+              return;
+            }
+            const userNote = cleanText(noteInput.value);
+            checkoutDraft = {
+              category: ref.category,
+              referenceWorkId: ref.workId,
+              referenceTitle: ref.title,
+              description: userNote
+                ? `Pesan Serupa (${ref.workId} — ${ref.title}). Catatan: ${userNote}`
+                : `Pesan Serupa (${ref.workId} — ${ref.title}).`,
+              offerRobux: baseRobux, grossRobux, feeRobux,
+              days: 0, complexity: 'Express Order', paymentMethod: 'gamepass'
+            };
+            checkoutStep = 1;
+            openCheckoutModal();
+          }
+        }, [icon('arrow-right', 'lucide-sm'), 'Lanjut ke Checkout']);
+
+        root.appendChild(el('div', { className: 'grid-2' }, [
+          el('div', { className: 'card card-pad flex-col gap-4 reveal-item' }, [
+            el('h2', { style: 'font-size:1.05rem;font-weight:700;', text: 'Karya Referensi' }),
+            el('div', { className: 'ref-preview-card' }, [
+              refThumb,
+              el('div', { className: 'flex-col gap-1', style: 'min-width:0;' }, [
+                el('div', { className: 'flex items-center gap-1 flex-wrap' }, [
+                  el('span', { className: 'badge badge-neutral', text: ref.category }),
+                  el('span', { className: 'text-xs text-muted font-semibold', text: ref.workId })
+                ]),
+                el('strong', { className: 'text-sm', text: ref.title }),
+                el('span', { className: 'text-xs text-sec', text: `Oleh ${ref.authorName}` })
+              ])
+            ]),
+            el('label', { className: 'field' }, [
+              el('span', { className: 'field-label', text: 'Catatan Opsional' }),
+              noteInput
+            ]),
+            checkoutBtn
+          ]),
+          el('div', { className: 'card card-pad flex-col gap-4 reveal-item' }, [
+            el('h3', { style: 'font-size:1.05rem;font-weight:700;', text: 'Ringkasan Harga Express Order' }),
+            el('div', { className: 'tax-box' }, [
+              el('div', { className: 'tax-row' }, [
+                el('span', { className: 'text-sec', text: 'Harga Dasar Karya (Target Bersih 70%)' }),
+                el('span', { className: 'num font-bold text-cobalt', text: formatPrice(baseRobux) })
+              ]),
+              el('div', { className: 'tax-row' }, [
+                el('span', { className: 'text-sec', text: 'Potongan Pajak Roblox (30%)' }),
+                el('span', { className: 'num text-danger', text: `+ ${formatPrice(feeRobux)}` })
+              ]),
+              el('div', { className: 'tax-row total' }, [
+                el('span', { text: 'Harga Listing Gamepass (Bruto)' }),
+                el('span', { className: 'num font-bold text-amber', text: formatPrice(grossRobux) })
+              ])
+            ]),
+            el('p', {
+              className: 'text-xs text-muted',
+              text: ref.originalPriceRobux < 150
+                ? 'Karya referensi tidak mencantumkan harga mulai di atas batas minimum, sehingga otomatis dipasang 150 R$.'
+                : 'Harga dasar diambil langsung dari listing karya referensi tanpa perlu menunggu estimasi AI.'
+            })
+          ])
+        ]));
+        return;
+      }
+
+      if (prefill) {
+        lastCommissionDraft = { category: prefill.category || 'Full Systems', desc: prefill.desc || '', offer: lastCommissionDraft.offer || 500 };
+        lastAiEstimate = null;
+      }
+
+      root.appendChild(el('div', { className: 'section-head' }, [
+        el('div', {}, [
+          el('h1', { className: 'section-title', text: 'Smart Commission System' }),
+          el('p', { className: 'section-sub', text: 'Estimasi AI terkalibrasi dengan rentang pasar kreator Roblox yang realistis. Pesanan dilacak via resi TRK-XXXX.' })
+        ]),
+        el('span', { className: 'slot-pill' }, [
+          el('span', { className: 'slot-dot' }),
+          `Studio Slot: ${state.studioConfig.commissionSlotsOpen}/${state.studioConfig.commissionSlotsTotal} Tersedia`
+        ])
+      ]));
+
+      const catSelect = el('select', { className: 'select' }, [
+        'Full Systems', 'UI & HUD', 'Maps & Builds', 'Asset Packs'
+      ].map((c) => el('option', { value: c, text: c, selected: c === lastCommissionDraft.category })));
+
+      const descInput = el('textarea', {
+        className: 'textarea',
+        placeholder: 'Tuliskan brief proyek nyata Anda sedetail mungkin agar AI dapat menghitung cakupan, modul, durasi, dan risiko teknis...',
+        value: lastCommissionDraft.desc
+      });
+
+      const offerInput = el('input', { type: 'number', className: 'input num', min: 0, step: 50, value: lastCommissionDraft.offer });
+      const minWarnBox = el('div', { className: 'alert-box alert-danger', style: 'display:none;' }, [
+        icon('lock', 'lucide-sm'),
+        el('span', { text: 'Batas minimum penawaran adalah 150 R$. Naikkan nominal untuk membuka Checkout.' })
+      ]);
+
+      const aiResultArea = el('div', { className: 'flex-col gap-3' });
+      const taxNetEl = el('span', { className: 'num font-semibold' });
+      const taxFeeEl = el('span', { className: 'num text-danger' });
+      const taxGrossEl = el('span', { className: 'num font-bold text-amber' });
+      const submitBtn = el('button', { className: 'btn btn-primary btn-lg w-full' }, [
+        icon('arrow-right', 'lucide-sm'), 'Lanjut ke Checkout 3-Langkah'
+      ]);
+      const aiBtn = el('button', { type: 'button', className: 'btn btn-labs w-full' }, [
+        icon('sparkles', 'lucide-sm'), 'Analisis Brief dengan AI (Live)'
+      ]);
+
+      const renderAiPanel = (loading = false, errMsg = '') => {
+        aiResultArea.textContent = '';
+        if (loading) {
+          aiResultArea.appendChild(el('div', { className: 'tax-box flex items-center gap-3' }, [
+            icon('loader-2', 'text-amber ai-spin'),
+            el('span', { className: 'text-sm text-sec', text: 'Menganalisis cakupan proyek melalui AI...' })
+          ]));
+        } else if (errMsg) {
+          aiResultArea.appendChild(el('div', { className: 'alert-box alert-warn' }, [
+            icon('wifi-off', 'lucide-sm'),
+            el('span', { text: `AI tidak dapat dijangkau saat ini (${errMsg}). Anda tetap dapat menentukan harga penawaran manual minimal 150 R$.` })
+          ]));
+        } else if (lastAiEstimate) {
+          const e = lastAiEstimate;
+          aiResultArea.append(
+            el('div', { className: 'flex items-center justify-between gap-2' }, [
+              el('span', { className: 'badge badge-success', text: 'Estimasi AI Aktif' }),
+              el('span', { className: 'badge badge-labs', text: `Kompleksitas: ${e.complexity}` })
+            ]),
+            el('div', { className: 'grid-2' }, [
+              el('div', { className: 'tax-box' }, [
+                el('span', { className: 'text-xs text-muted', text: 'Rekomendasi Harga Bersih' }),
+                el('div', { className: 'num font-bold text-cobalt', style: 'font-size:1.4rem;', text: formatPrice(e.idealPriceRobux) })
+              ]),
+              el('div', { className: 'tax-box' }, [
+                el('span', { className: 'text-xs text-muted', text: 'Estimasi Durasi' }),
+                el('div', { className: 'num font-bold', style: 'font-size:1.2rem;', text: `${e.estimatedDays} Hari Kerja` })
+              ])
+            ]),
+            e.scopeSummary ? el('p', { className: 'text-sm text-sec', text: e.scopeSummary }) : null,
+            e.detectedModules.length ? el('div', { className: 'flex flex-wrap gap-1' }, e.detectedModules.map((m) => el('span', { className: 'badge badge-neutral', text: m }))) : null
+          );
+        } else {
+          aiResultArea.appendChild(el('p', { className: 'text-sm text-muted', text: 'Tulis brief di sebelah kiri lalu tekan "Analisis Brief dengan AI (Live)".' }));
+        }
+        refreshIcons(aiResultArea);
+      };
+
+      const syncTax = () => {
+        const net = Math.max(0, Math.round(Number(offerInput.value) || 0));
+        lastCommissionDraft.offer = net;
+        const gross = net > 0 ? Math.ceil(net / 0.7) : 0;
+        taxNetEl.textContent = formatPrice(net);
+        taxFeeEl.textContent = `+ ${formatPrice(gross - net)}`;
+        taxGrossEl.textContent = formatPrice(gross);
+        const invalid = net < 150;
+        minWarnBox.style.display = invalid ? 'flex' : 'none';
+        submitBtn.disabled = invalid;
+      };
+
+      aiBtn.addEventListener('click', async () => {
+        const desc = cleanText(descInput.value);
+        if (desc.length < 15) {
+          showToast('Tuliskan brief proyek minimal 15 karakter.', 'warn', 'alert-circle');
+          return;
+        }
+        lastCommissionDraft.category = catSelect.value;
+        lastCommissionDraft.desc = desc;
+        aiBtn.disabled = true;
+        renderAiPanel(true);
+        try {
+          lastAiEstimate = await runAiQuoteEstimate(catSelect.value, desc);
+          offerInput.value = lastAiEstimate.idealPriceRobux;
+          syncTax(); renderAiPanel(false);
+          showToast('Estimasi AI selesai dihitung.', 'success', 'sparkles');
+        } catch (err) {
+          renderAiPanel(false, err.message || 'error');
+        } finally {
+          aiBtn.disabled = false;
+        }
+      });
+
+      submitBtn.addEventListener('click', () => {
+        if (!state.session.signedIn) {
+          showToast('Silakan Sign In terlebih dahulu sebelum Checkout.', 'warn', 'log-in');
+          openLoginModal(); return;
+        }
+        const net = Math.round(Number(offerInput.value) || 0);
+        if (net < 150) return;
+        const gross = Math.ceil(net / 0.7);
+        checkoutDraft = {
+          category: catSelect.value,
+          description: cleanText(descInput.value) || `Pesanan komisi kategori ${catSelect.value}`,
+          offerRobux: net, grossRobux: gross, feeRobux: gross - net,
+          days: lastAiEstimate?.estimatedDays || 0,
+          complexity: lastAiEstimate?.complexity || 'Manual',
+          paymentMethod: 'gamepass'
+        };
+        checkoutStep = 1;
+        openCheckoutModal();
+      });
+
+      offerInput.addEventListener('input', syncTax);
+      catSelect.addEventListener('change', () => { lastCommissionDraft.category = catSelect.value; });
+      descInput.addEventListener('input', () => { lastCommissionDraft.desc = descInput.value; });
+
+      root.appendChild(el('div', { className: 'grid-2' }, [
+        el('div', { className: 'card card-pad flex-col gap-4 reveal-item' }, [
+          el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Kategori Sistem' }), catSelect]),
+          el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Deskripsi Brief Proyek' }), descInput]),
+          aiBtn,
+          el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Penawaran Anda (Bersih R$, min 150 R$)' }), offerInput]),
+          minWarnBox,
+          submitBtn
+        ]),
+        el('div', { className: 'flex-col gap-4 reveal-item' }, [
+          el('div', { className: 'card card-pad' }, [
+            el('h3', { style: 'font-size:1rem;font-weight:700;', className: 'mb-3', text: 'Hasil Estimasi AI' }),
+            aiResultArea
+          ]),
+          el('div', { className: 'card card-pad' }, [
+            el('h3', { style: 'font-size:1rem;font-weight:700;', className: 'mb-3', text: 'Kalkulator Pajak Gamepass Roblox (30%)' }),
+            el('div', { className: 'tax-box' }, [
+              el('div', { className: 'tax-row' }, [el('span', { className: 'text-sec', text: 'Target Bersih Kreator (70%)' }), taxNetEl]),
+              el('div', { className: 'tax-row' }, [el('span', { className: 'text-sec', text: 'Potongan Pajak Roblox (30%)' }), taxFeeEl]),
+              el('div', { className: 'tax-row total' }, [el('span', { text: 'Harga Listing Gamepass (Bruto)' }), taxGrossEl])
+            ])
+          ]),
+          el('div', { className: 'card card-pad' }, [
+            el('h3', { style: 'font-size:0.95rem;font-weight:700;', className: 'mb-3', text: 'Acuan Rentang Harga Realistis' }),
+            el('div', { className: 'flex-col gap-2 text-xs text-sec num' }, [
+              el('div', { className: 'flex justify-between gap-2' }, [el('span', { text: 'UI Satuan / HUD Sederhana' }), el('strong', { style: 'color:var(--text-primary);', text: '150–400 R$ (1–2 hr)' })]),
+              el('div', { className: 'flex justify-between gap-2' }, [el('span', { text: 'Paket UI Lengkap + Animasi' }), el('strong', { style: 'color:var(--text-primary);', text: '450–1.200 R$ (2–3 hr)' })]),
+              el('div', { className: 'flex justify-between gap-2' }, [el('span', { text: 'Perbaikan Bug / Skrip Ringan' }), el('strong', { style: 'color:var(--text-primary);', text: '150–500 R$ (1 hr)' })]),
+              el('div', { className: 'flex justify-between gap-2' }, [el('span', { text: 'Sistem Satuan (Shop, DataStore)' }), el('strong', { style: 'color:var(--text-primary);', text: '600–2.000 R$ (2–4 hr)' })]),
+              el('div', { className: 'flex justify-between gap-2' }, [el('span', { text: 'Sistem Kompleks (Kendaraan, Combat)' }), el('strong', { style: 'color:var(--text-primary);', text: '2.500–6.000 R$ (4–7 hr)' })]),
+              el('div', { className: 'flex justify-between gap-2' }, [el('span', { text: 'Lobby / Map Kecil' }), el('strong', { style: 'color:var(--text-primary);', text: '500–2.500 R$ (2–4 hr)' })]),
+              el('div', { className: 'flex justify-between gap-2' }, [el('span', { text: 'Full Environment / Map Besar' }), el('strong', { style: 'color:var(--text-primary);', text: '3.000–8.000 R$ (5–10 hr)' })])
+            ])
+          ])
+        ])
+      ]));
+      syncTax(); renderAiPanel(false);
+    }
+
+    /* ========================================================================
+       12. PAGE 5 — STUDIO & TEAM (#team)
+       ======================================================================== */
+    function renderTeam(root) {
+      root.appendChild(el('div', { className: 'section-head' }, [
+        el('div', {}, [
+          el('h1', { className: 'section-title', text: 'BloxFolio Labs — Core Team' }),
+          el('p', { className: 'section-sub', text: 'Studio resmi di balik platform BloxFolio. Dipimpin oleh Founder terverifikasi.' })
+        ]),
+        el('span', { className: 'badge badge-labs' }, [icon('shield-check', 'lucide-xs'), 'Verified Studio'])
+      ]));
+
+      const teamList = state.team.length ? state.team : [
+        { userId: FOUNDER_ID, name: 'Founder BloxFolio', title: 'Founder & Lead Architect', bio: 'Pengembang inti platform BloxFolio dan arsitek sistem Luau.' }
+      ];
+      const teamGrid = el('div', { className: 'grid-3 mb-4' });
+      teamList.forEach((member) => {
+        const isF = String(member.userId) === FOUNDER_ID;
+        teamGrid.appendChild(el('div', { className: 'card card-pad flex-col gap-3 reveal-item', style: 'border-color:var(--accent-labs-border);' }, [
+          el('div', { className: 'flex items-center gap-3' }, [
+            getAvatarEl(member, 'avatar-md'),
+            el('div', { style: 'min-width:0;' }, [
+              el('div', { className: 'flex items-center gap-2 flex-wrap' }, [
+                el('strong', { text: member.name }),
+                el('span', { className: 'badge badge-labs', text: isF ? 'Founder' : 'Labs' })
+              ]),
+              el('span', { className: 'text-xs text-muted num', text: `ID: ${member.userId}` })
+            ])
+          ]),
+          el('div', { className: 'text-xs font-semibold text-amber', text: member.title || 'Core Team' }),
+          member.bio ? el('p', { className: 'text-sm text-sec', text: member.bio }) : null
+        ]));
+      });
+      root.appendChild(teamGrid);
+
+      if (isFounder()) {
+        const memIdIn = el('input', { className: 'input num', placeholder: 'Roblox UserId anggota tim asli' });
+        const memTitleIn = el('input', { className: 'input', placeholder: 'Jabatan (mis: Lead UI Engineer)' });
+        root.appendChild(el('div', { className: 'card card-pad flex-col gap-3 mb-4' }, [
+          el('h3', { className: 'text-sm font-bold text-amber', text: 'Founder — Tambah Anggota Tim Inti' }),
+          el('div', { className: 'grid-2' }, [memIdIn, memTitleIn]),
+          el('button', {
+            className: 'btn btn-labs btn-sm', style: 'align-self:flex-start;',
+            onClick: async () => {
+              const uid = cleanText(memIdIn.value).replace(/\D/g, '');
+              if (!uid) return;
+              const u = await fetchRobloxUser(uid);
+              const member = { userId: uid, name: u.name, title: cleanText(memTitleIn.value) || 'Core Team', bio: u.bio || '' };
+              state.team.push(member);
+              await cloudSet('team', uid, member);
+              showToast('Anggota tim ditambahkan.', 'success', 'user-plus');
+              renderCurrentRoute(false);
+            }
+          }, 'Tambahkan ke Tim')
+        ]));
+      }
+
+      root.appendChild(el('div', { className: 'section-head mt-6' }, [
+        el('h2', { className: 'section-title', text: 'Verified Client Reviews' }),
+        el('span', { className: 'badge badge-neutral num', text: `${state.reviews.length} Ulasan` })
+      ]));
+      if (!state.reviews.length) {
+        root.appendChild(el('div', { className: 'empty-state' }, [
+          el('p', { className: 'text-sm text-sec', text: 'Belum ada ulasan klien terverifikasi.' })
+        ]));
+      } else {
+        const rg = el('div', { className: 'grid-2' });
+        state.reviews.forEach((rev) => {
+          rg.appendChild(el('div', { className: 'card card-pad flex-col gap-2' }, [
+            el('strong', { text: rev.anonymous ? 'Confidential Studio Partner' : rev.author }),
+            el('p', { className: 'text-sm text-sec', text: `"${rev.comment}"` }),
+            el('div', { className: 'flex justify-between text-xs text-muted num' }, [
+              el('span', { text: rev.projectType }),
+              el('span', { text: rev.date })
+            ])
+          ]));
+        });
+        root.appendChild(rg);
+      }
+
+      if (isFounder() || state.session.role === 'Verified Client') {
+        const projIn = el('input', { className: 'input', placeholder: 'Jenis proyek (mis: Full Inventory System)' });
+        const commIn = el('textarea', { className: 'textarea', placeholder: 'Tulis ulasan jujur Anda...' });
+        const anonChk = el('input', { type: 'checkbox' });
+        root.appendChild(el('div', { className: 'card card-pad mt-4 flex-col gap-3' }, [
+          el('h3', { className: 'text-sm font-bold', text: 'Kirim Ulasan Klien Terverifikasi' }),
+          projIn, commIn,
+          el('label', { className: 'flex items-center gap-2 text-xs text-sec' }, [anonChk, 'Tampilkan sebagai Confidential Studio Partner']),
+          el('button', {
+            className: 'btn btn-primary btn-sm', style: 'align-self:flex-start;',
+            onClick: async () => {
+              const rev = {
+                id: 'REV-' + Date.now(), author: state.session.name,
+                anonymous: anonChk.checked, projectType: cleanText(projIn.value) || 'Commission',
+                comment: cleanText(commIn.value), date: new Date().toISOString().slice(0, 10)
+              };
+              if (!rev.comment) return;
+              state.reviews.unshift(rev);
+              await cloudSet('reviews', rev.id, rev);
+              showToast('Ulasan dipublikasikan.', 'success', 'check');
+              renderCurrentRoute(false);
+            }
+          }, 'Kirim Ulasan')
+        ]));
+      }
+    }
+
+    /* ========================================================================
+       13. PAGE 6 — PROFILE (#profile)
+       ======================================================================== */
+    function renderProfile(root, userId) {
+      const targetId = userId || state.session.userId || FOUNDER_ID;
+      const profile = getProfile(targetId);
+      const isOwner = state.session.signedIn && String(state.session.userId) === String(targetId);
+      const pinCap = TIER_QUOTAS[profile.tier || 'starter']?.pins || 0;
+
+      root.appendChild(el('div', { className: 'card profile-header-card reveal-item' }, [
+        el('div', { className: 'profile-banner' }),
+        el('div', { className: 'profile-header-body flex justify-between items-center flex-wrap gap-3' }, [
+          el('div', { className: 'flex items-center gap-4 flex-wrap' }, [
+            getAvatarEl(profile, 'avatar-lg'),
+            el('div', {}, [
+              el('div', { className: 'flex items-center gap-2 flex-wrap' }, [
+                el('h1', { style: 'font-size:1.5rem;font-weight:800;', text: profile.name }),
+                String(targetId) === FOUNDER_ID ? el('span', { className: 'badge badge-labs', text: 'Verified • BloxFolio Labs' }) : null
+              ]),
+              el('div', { className: 'text-xs text-muted mt-1 num', text: `${profile.handle || ''} • Roblox UserId: ${profile.userId} • Tier: ${(profile.tier || 'starter').toUpperCase()}` }),
+              profile.bio ? el('p', { className: 'text-sm text-sec mt-2', style: 'max-width:600px;', text: profile.bio }) : null
+            ])
+          ]),
+          isOwner ? el('div', { className: 'flex gap-2 flex-wrap' }, [
+            el('span', { className: 'badge badge-success num', text: `Pin Slot: ${(profile.pinnedIds || []).length}/${pinCap}` }),
+            el('button', { className: 'btn btn-primary btn-sm', onClick: () => openPostWorkModal() }, [icon('plus', 'lucide-xs'), 'Post Work'])
+          ]) : null
+        ])
+      ]));
+
+      const works = state.works.filter((w) => {
+        if (String(w.authorId) !== String(targetId)) return false;
+        if (w.status === 'Unrecommended' && !isOwner && !isFounder()) return false;
+        return w.status === 'Approved' || w.status === 'Unrecommended' || (isOwner && w.status === 'Pending');
+      });
+
+      root.appendChild(el('h2', { className: 'section-title mb-3', text: `Arsip Karya (${works.length})` }));
+      if (!works.length) {
+        root.appendChild(el('div', { className: 'empty-state' }, [
+          el('p', { className: 'text-sm text-sec', text: 'Belum ada karya pada profil ini.' })
+        ]));
+      } else {
+        const g = el('div', { className: 'grid-works' });
+        works.forEach((w) => g.appendChild(createWorkCard(w)));
+        root.appendChild(g);
+      }
+    }
+
+    /* ========================================================================
+       14. PAGE 7 — STAFF WORKSPACE (#moderator)
+       ======================================================================== */
+    function renderModerator(root) {
+      if (!isStaff()) {
+        root.appendChild(el('div', { className: 'empty-state' }, [
+          el('div', { className: 'empty-icon' }, [icon('shield-off', 'lucide-lg')]),
+          el('h2', { style: 'font-size:1.25rem;font-weight:800;', text: 'Akses Dibatasi' }),
+          el('p', { className: 'text-sm text-sec', text: 'Halaman ini hanya tersedia untuk Moderator dan Founder.' })
+        ]));
+        return;
+      }
+
+      root.appendChild(el('div', { className: 'section-head' }, [
+        el('div', {}, [
+          el('h1', { className: 'section-title', text: 'Staff Workspace — Moderasi Anti-FYP' }),
+          el('p', { className: 'section-sub', text: 'Urutan antrean: Fast-Track & Prioritas di atas Reguler.' })
+        ]),
+        el('div', { className: 'flex gap-2' }, [
+          el('button', { className: `btn btn-sm ${activeModTab === 'queue' ? 'btn-labs' : 'btn-surface'}`, onClick: () => { activeModTab = 'queue'; renderCurrentRoute(false); } }, 'Antrean Pending'),
+          el('button', { className: `btn btn-sm ${activeModTab === 'reports' ? 'btn-danger' : 'btn-surface'}`, onClick: () => { activeModTab = 'reports'; renderCurrentRoute(false); } }, `Laporan (${state.reports.length})`)
+        ])
+      ]));
+
+      const stack = el('div', { className: 'flex-col gap-4' });
+      if (activeModTab === 'queue') {
+        const pending = state.works.filter((w) => w.status === 'Pending')
+          .sort((a, b) => (a.priority === 'Fast-Track' ? -1 : 1) - (b.priority === 'Fast-Track' ? -1 : 1));
+        if (!pending.length) {
+          stack.appendChild(el('div', { className: 'empty-state' }, [el('p', { className: 'text-sm text-sec', text: 'Antrean moderasi bersih.' })]));
+        } else {
+          pending.forEach((w) => {
+            const author = getProfile(w.authorId);
+            const scan = runLocalHeuristicAudit(w);
+            const audit = w.aiAudit || null;
+            const mediaBox = el('div', { className: 'inspector-media' });
+            if (w.thumbnailDataUrl && /^data:image\//.test(w.thumbnailDataUrl)) {
+              mediaBox.appendChild(el('img', { src: w.thumbnailDataUrl, alt: w.title }));
+            } else {
+              const c = el('canvas'); mediaBox.appendChild(c);
+              requestAnimationFrame(() => drawBlueprintCover(c, w));
+            }
+            const featChk = el('input', { type: 'checkbox' });
+            const decide = async (newStatus) => {
+              const patch = { status: newStatus, featured: newStatus === 'Approved' && featChk.checked };
+              Object.assign(w, patch);
+              await cloudSet('works', w.id, patch);
+              const m = state.mail.find((x) => x.workId === w.id);
+              if (m) { m.status = newStatus; await cloudSet('mail', m.id, { status: newStatus }); }
+              await logAudit(`Moderasi ${w.id} -> ${newStatus}`);
+              showToast(`Karya ${w.id} diubah ke ${newStatus}.`, 'success', 'check');
+              renderCurrentRoute(false);
+            };
+            const auditBtn = el('button', {
+              className: 'btn btn-labs btn-sm',
+              onClick: async () => {
+                auditBtn.disabled = true; auditBtn.textContent = 'Mengaudit...';
+                const res = await runAiLuauAudit(w);
+                w.aiAudit = res;
+                await cloudSet('works', w.id, { aiAudit: res });
+                showToast(`Audit selesai (${res.source}: ${res.score}/100).`, 'info', 'shield-check');
+                renderCurrentRoute(false);
+              }
+            }, [icon('sparkles', 'lucide-xs'), 'Jalankan AI Security Audit']);
+
+            stack.appendChild(el('div', { className: 'card card-pad' }, [
+              el('div', { className: 'flex justify-between flex-wrap gap-2 mb-3' }, [
+                el('div', { className: 'flex gap-2 items-center flex-wrap' }, [
+                  el('span', { className: w.priority === 'Fast-Track' ? 'badge badge-labs' : 'badge badge-public', text: w.priority || 'Reguler' }),
+                  el('span', { className: 'text-xs text-muted font-semibold', text: `${w.id} • ${w.category} • ${w.purpose}` })
+                ]),
+                el('span', { className: 'text-xs text-sec', text: `Oleh ${author.name} (${author.userId})` })
+              ]),
+              el('div', { className: 'grid-2 mb-4' }, [
+                el('div', { className: 'flex-col gap-2' }, [
+                  mediaBox,
+                  el('div', { className: 'text-xs text-muted num', text: `${w.filesCount || 0} file • ${w.totalMB || 0} MB • ${w.codeFile || 'script.luau'}` })
+                ]),
+                el('div', { className: 'flex-col gap-3' }, [
+                  el('h3', { style: 'font-size:1.1rem;font-weight:700;', text: w.title }),
+                  el('p', { className: 'text-sm text-sec', text: w.excerpt }),
+                  el('div', { className: 'tax-box' }, [
+                    el('div', { className: 'flex justify-between items-center gap-2' }, [
+                      el('span', { className: 'text-xs font-semibold', text: audit ? audit.source : scan.source }),
+                      audit ? el('span', { className: `badge num ${audit.score >= 75 ? 'badge-success' : 'badge-warn'}`, text: `Skor ${audit.score}/100` })
+                            : el('span', { className: 'badge badge-neutral', text: 'Belum Diaudit AI' })
+                    ]),
+                    el('p', { className: 'text-xs text-sec', text: audit ? audit.summary : scan.summary }),
+                    auditBtn
+                  ])
+                ])
+              ]),
+              el('div', { className: 'flex items-center justify-between flex-wrap gap-2', style: 'padding-top:12px;border-top:1px solid var(--border);' }, [
+                el('label', { className: 'flex items-center gap-2 text-xs text-sec' }, [featChk, '+ Featured']),
+                el('div', { className: 'flex gap-2 flex-wrap' }, [
+                  el('button', { className: 'btn btn-success btn-sm', onClick: () => decide('Approved') }, 'Approve'),
+                  el('button', { className: 'btn btn-surface btn-sm', onClick: () => decide('Unrecommended') }, 'Unrecommended'),
+                  el('button', { className: 'btn btn-warn btn-sm', onClick: () => decide('Hold') }, 'Hold'),
+                  el('button', { className: 'btn btn-danger btn-sm', onClick: () => decide('Reject') }, 'Reject')
+                ])
+              ])
+            ]));
+          });
+        }
+      } else {
+        if (!state.reports.length) {
+          stack.appendChild(el('div', { className: 'empty-state' }, [el('p', { className: 'text-sm text-sec', text: 'Tidak ada laporan pengguna.' })]));
+        } else {
+          state.reports.forEach((rep) => {
+            stack.appendChild(el('div', { className: 'card card-pad flex-col gap-3' }, [
+              el('div', { className: 'flex justify-between flex-wrap gap-2' }, [
+                el('span', { className: 'badge badge-danger', text: `${rep.id} • ${rep.severity}` }),
+                el('span', { className: 'text-xs text-muted num', text: rep.createdAt })
+              ]),
+              el('p', { className: 'text-sm text-sec', text: `Target: ${rep.workId} — ${rep.reason}` }),
+              el('div', { className: 'flex gap-2' }, [
+                el('button', {
+                  className: 'btn btn-warn btn-sm',
+                  onClick: async () => {
+                    const w = state.works.find((x) => x.id === rep.workId);
+                    if (w) { w.status = 'Hold'; await cloudSet('works', w.id, { status: 'Hold' }); }
+                    await logAudit(`Emergency Freeze ${rep.workId}`);
+                    showToast(`Karya ${rep.workId} dibekukan (Hold).`, 'warn', 'snowflake');
+                    renderCurrentRoute(false);
+                  }
+                }, 'Emergency Freeze')
+              ])
+            ]));
+          });
+        }
+      }
+      root.appendChild(stack);
+
+      root.appendChild(el('div', { className: 'card card-pad mt-6' }, [
+        el('h3', { className: 'text-sm font-bold mb-2', text: `Log Audit Nyata (${state.auditLog.length})` }),
+        state.auditLog.length
+          ? el('div', { className: 'flex-col gap-2' }, state.auditLog.slice(0, 8).map((a) =>
+              el('div', { className: 'flex justify-between gap-3 text-xs text-muted num', style: 'border-bottom:1px solid var(--border);padding-bottom:6px;flex-wrap:wrap;' }, [
+                el('span', { text: `${a.time} • ${a.actor}` }),
+                el('span', { style: 'color:var(--text-secondary);', text: a.action })
+              ])
+            ))
+          : el('p', { className: 'text-xs text-muted', text: 'Belum ada aktivitas audit.' })
+      ]));
+    }
+
+    function render404(root, badPath) {
+      root.appendChild(el('div', { className: 'empty-state', style: 'margin:48px auto;max-width:600px;' }, [
+        el('span', { className: 'badge badge-labs', text: 'Halaman Tidak Ditemukan' }),
+        el('h1', { className: 'num', style: 'font-size:4rem;font-weight:800;line-height:1;color:var(--accent-public);', text: '404' }),
+        el('p', { className: 'text-sec text-sm', text: `Rute "#${badPath || 'unknown'}" tidak ditemukan.` }),
+        el('button', { className: 'btn btn-primary', onClick: () => navigate('home') }, 'Kembali ke Explore')
+      ]));
+    }
+
+    /* ========================================================================
+       15. OVERLAYS: INSPECTOR, POST WORK, UPGRADE, MAIL, PREFS, LOGIN, CHECKOUT
+       ======================================================================== */
+    function openOverlay(id) {
+      closeAllOverlays(false);
+      document.getElementById('overlay-backdrop').classList.add('open');
+      const target = document.getElementById(id);
+      if (target) target.classList.add('open');
+      document.body.classList.add(id.startsWith('drawer-') ? 'drawer-open' : 'modal-open');
+      syncLenisLock();
+      refreshIcons(target);
+    }
+    function closeAllOverlays(removeBackdrop = true) {
+      document.querySelectorAll('.drawer.open, .modal-wrap.open').forEach((n) => n.classList.remove('open'));
+      activeMailListRenderer = null;
+      if (removeBackdrop) {
+        document.getElementById('overlay-backdrop').classList.remove('open');
+        document.body.classList.remove('drawer-open', 'modal-open');
+        syncLenisLock();
+      }
+    }
+
+    function openWorkInspector(workId) {
+      const work = state.works.find((w) => w.id === workId);
+      if (!work) return;
+      const author = getProfile(work.authorId);
+      const isLabs = work.source && work.source.includes('BloxFolio Labs');
+      document.getElementById('inspector-title').textContent = work.title;
+      const body = document.getElementById('inspector-body');
+      body.textContent = '';
+
+      const mediaBox = el('div', { className: 'inspector-media' });
+      if (work.thumbnailDataUrl && /^data:image\//.test(work.thumbnailDataUrl)) {
+        mediaBox.appendChild(el('img', { src: work.thumbnailDataUrl, alt: work.title }));
+      } else {
+        const c = el('canvas'); mediaBox.appendChild(c);
+        requestAnimationFrame(() => drawBlueprintCover(c, work));
+      }
+
+      const codeEl = el('code', { className: 'language-lua', text: work.code || '-- Tidak ada cuplikan kode Luau.' });
+      const codeBlock = el('div', { className: 'code-wrap' }, [
+        el('div', { className: 'code-header' }, [
+          el('span', { text: work.codeFile || 'script.luau' }),
+          el('button', { className: 'btn btn-surface btn-sm', onClick: () => copyToClipboard(work.code || '') }, [icon('copy', 'lucide-xs'), 'Copy Code'])
+        ]),
+        el('pre', { className: 'code-pre' }, [codeEl])
+      ]);
+
+      body.append(
+        mediaBox,
+        el('div', { className: 'flex justify-between flex-wrap gap-2' }, [
+          el('div', { className: 'flex gap-2 flex-wrap' }, [
+            el('span', { className: isLabs ? 'badge badge-labs' : 'badge badge-neutral', text: work.source }),
+            el('span', { className: 'badge badge-public', text: work.category }),
+            el('span', { className: 'badge badge-success', text: work.purpose })
+          ]),
+          work.priceRobux > 0 ? el('span', { className: 'num font-bold text-amber', text: `Mulai ${formatPrice(work.priceRobux)}` }) : null
+        ]),
+        el('p', { className: 'text-sm text-sec', text: work.excerpt }),
+        el('div', { className: 'flex justify-between items-center flex-wrap gap-2', style: 'padding:12px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);' }, [
+          el('button', {
+            className: 'creator-link',
+            onClick: () => { closeAllOverlays(); navigate(`profile/${author.userId}`); }
+          }, [getAvatarEl(author, 'avatar-md'), el('div', { style: 'text-align:left;' }, [
+            el('div', { style: 'color:var(--text-primary);font-weight:700;', text: author.name }),
+            el('div', { className: 'text-xs text-muted num', text: `UserId: ${author.userId}` })
+          ])]),
+          el('div', { className: 'flex gap-2 flex-wrap' }, [
+            el('button', {
+              className: 'btn btn-primary btn-sm',
+              onClick: () => {
+                const rawPrice = Math.round(Number(work.priceRobux) || 0);
+                expressOrderRef = {
+                  workId: work.id, title: work.title, category: work.category, source: work.source,
+                  authorName: author.name, authorId: author.userId,
+                  originalPriceRobux: rawPrice, basePriceRobux: Math.max(150, rawPrice),
+                  thumbnailDataUrl: work.thumbnailDataUrl || '', codeFile: work.codeFile || ''
+                };
+                closeAllOverlays();
+                try { if (window.location.hash !== '#commission') window.location.hash = '#commission'; } catch (_) {}
+                currentRoute = 'commission'; currentRouteParam = null;
+                updateNavbar();
+                window.scrollTo({ top: 0, behavior: 'auto' });
+                const root = document.getElementById('view-container');
+                root.textContent = ''; renderCommission(root); refreshIcons(root);
+              }
+            }, [icon('briefcase', 'lucide-xs'), 'Pesan Serupa']),
+            el('button', { className: 'btn btn-danger btn-sm', onClick: () => openReportModal(work) }, [icon('flag', 'lucide-xs'), 'Laporkan'])
+          ])
+        ]),
+        el('div', {}, [
+          el('h4', { className: 'text-sm font-bold mb-2', text: "What's Included" }),
+          el('div', { className: 'flex flex-wrap gap-1' }, (work.included || ['Full Source Code']).map((i) => el('span', { className: 'badge badge-neutral', text: i })))
+        ]),
+        el('div', {}, [
+          el('h4', { className: 'text-sm font-bold mb-2', text: 'Roblox Explorer Tree' }),
+          el('div', { className: 'explorer-tree' }, (work.tree || [{ name: 'ReplicatedStorage', type: 'Service' }, { name: work.codeFile || 'Main.luau', type: 'ModuleScript' }]).map((n) =>
+            el('div', { className: 'tree-node' }, [icon('file-code', 'lucide-xs text-cobalt'), el('span', { text: n.name }), el('span', { className: 'tree-type', text: n.type })])
+          ))
+        ]),
+        codeBlock
+      );
+
+      openOverlay('drawer-inspector');
+      if (window.Prism && typeof window.Prism.highlightElement === 'function') {
+        try { window.Prism.highlightElement(codeEl); } catch (_) {}
+      }
+    }
+
+    function openPostWorkModal() {
+      if (!state.session.signedIn) {
+        showToast('Sign In dengan Roblox UserId Anda untuk mengunggah karya.', 'warn', 'log-in');
+        openLoginModal(); return;
+      }
+      const quota = TIER_QUOTAS[state.session.tier] || TIER_QUOTAS.starter;
+      const body = document.getElementById('post-body');
+      const foot = document.getElementById('post-foot');
+      body.textContent = ''; foot.textContent = '';
+
+      const titleIn = el('input', { className: 'input', placeholder: 'Judul sistem utuh (mis: Modular Inventory System)' });
+      const catSel = el('select', { className: 'select' }, ['Full Systems', 'UI & HUD', 'Maps & Builds', 'Asset Packs'].map((x) => el('option', { value: x, text: x })));
+      const purposeSel = el('select', { className: 'select' }, [
+        el('option', { value: 'Showcase Only', text: 'Showcase Only' }),
+        el('option', { value: 'Free / Open-Source', text: 'Free / Open-Source' }),
+        el('option', { value: 'Open for Commission', text: 'Open for Commission (Pro / Partner / Labs)' })
+      ]);
+      const priceIn = el('input', { className: 'input num', type: 'number', value: 0, min: 0, disabled: true });
+      purposeSel.addEventListener('change', () => {
+        const canComm = isFounder() || quota.canCommission;
+        if (purposeSel.value === 'Open for Commission' && !canComm) {
+          showToast('Opsi Open for Commission khusus Creator Pro, Studio Partner, atau BloxFolio Labs.', 'warn', 'lock');
+          purposeSel.value = 'Showcase Only';
+        }
+        priceIn.disabled = purposeSel.value !== 'Open for Commission';
+      });
+      const excerptIn = el('textarea', { className: 'textarea', placeholder: 'Jelaskan fitur utama, kompatibilitas, dan apa saja yang termasuk...' });
+      const codeIn = el('textarea', { className: 'textarea mono', style: 'min-height:130px;font-size:0.78rem;', placeholder: '--!strict\n-- Paste kode Luau atau unggah file .luau di atas' });
+
+      const secAlert = el('div', { className: 'alert-box alert-danger', style: 'display:none;' });
+      const fileListEl = el('div', { className: 'flex-col gap-1 mt-2' });
+      let validFiles = [];
+      let thumbnailDataUrl = '';
+      let codeFileName = 'MainModule.luau';
+
+      const fileInput = el('input', { type: 'file', multiple: true, style: 'display:none;', accept: ALLOWED_EXT.join(',') });
+      const validateFiles = (files) => {
+        secAlert.style.display = 'none';
+        fileListEl.textContent = '';
+        const arr = Array.from(files || []);
+        for (const f of arr) {
+          const ext = '.' + f.name.split('.').pop().toLowerCase();
+          if (BLOCKED_EXT.includes(ext) || !ALLOWED_EXT.includes(ext)) {
+            secAlert.textContent = `DITOLAK (Zero-Trust): File "${f.name}" berekstensi ${ext} dilarang keras demi keamanan.`;
+            secAlert.style.display = 'flex';
+            fileInput.value = '';
+            validFiles = [];
+            return;
+          }
+        }
+        if (arr.length > quota.files) {
+          secAlert.textContent = `Melebihi kuota tier (${quota.files} file).`;
+          secAlert.style.display = 'flex';
+          fileInput.value = ''; return;
+        }
+        validFiles = arr.map((f) => ({ name: f.name, sizeMB: f.size / (1024 * 1024), file: f }));
+        validFiles.forEach((item) => {
+          let note = 'Siap diunggah';
+          if (/\.(png|jpg|webp)$/i.test(item.name)) {
+            const reader = new FileReader();
+            reader.onload = (ev) => { thumbnailDataUrl = ev.target.result; };
+            reader.readAsDataURL(item.file);
+            note = 'Thumbnail siap';
+          } else if (/\.(luau|lua)$/i.test(item.name)) {
+            codeFileName = item.name;
+            const reader = new FileReader();
+            reader.onload = (ev) => { codeIn.value = String(ev.target.result || ''); };
+            reader.readAsText(item.file);
+            note = 'Kode dimuat';
+          }
+          fileListEl.appendChild(el('div', { className: 'flex justify-between text-xs text-success num' }, [
+            el('span', { text: `Terverifikasi: ${item.name} — ${note}` }),
+            el('span', { text: `${item.sizeMB.toFixed(2)} MB` })
+          ]));
+        });
+      };
+
+      fileInput.addEventListener('change', (e) => validateFiles(e.target.files));
+      fileInput.addEventListener('click', (e) => e.stopPropagation());
+
+      const dropzone = el('div', {
+        className: 'dropzone',
+        onClick: (e) => { if (e.target !== fileInput) fileInput.click(); },
+        onDragover: (e) => { e.preventDefault(); dropzone.classList.add('dragover'); },
+        onDragleave: () => dropzone.classList.remove('dragover'),
+        onDrop: (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); validateFiles(e.dataTransfer.files); }
+      }, [
+        icon('upload-cloud', 'lucide-lg text-cobalt'),
+        el('p', { className: 'text-sm font-semibold mt-2', text: 'Klik/tarik screenshot (.png/.jpg/.webp) atau skrip (.luau/.lua/.md)' }),
+        el('p', { className: 'text-xs text-muted mt-1 num', text: `Diizinkan: ${ALLOWED_EXT.join(', ')} (Kuota: ${quota.files} file / ${quota.mb} MB)` }),
+        fileInput
+      ]);
+
+      body.append(
+        el('div', { className: 'flex-col gap-3' }, [
+          el('div', { className: 'grid-2' }, [
+            el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Judul Karya' }), titleIn]),
+            el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Kategori' }), catSel])
+          ]),
+          el('div', { className: 'grid-2' }, [
+            el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Tujuan Listing' }), purposeSel]),
+            el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Harga Mulai (R$)' }), priceIn])
+          ]),
+          el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Ringkasan Karya' }), excerptIn]),
+          dropzone, secAlert, fileListEl,
+          el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Kode Luau' }), codeIn])
+        ])
+      );
+
+      foot.append(
+        el('button', { className: 'btn btn-surface btn-sm', onClick: () => closeAllOverlays() }, 'Batal'),
+        el('button', {
+          className: 'btn btn-primary btn-sm',
+          onClick: async () => {
+            const title = cleanText(titleIn.value);
+            if (!title) { showToast('Judul karya wajib diisi.', 'warn', 'alert-circle'); return; }
+            const wid = 'BF-' + Math.floor(100 + Math.random() * 899);
+            const trk = genReceiptCode();
+            const totalMB = Number(validFiles.reduce((s, f) => s + f.sizeMB, 0).toFixed(2));
+            const work = {
+              id: wid, createdAtMs: Date.now(), createdAt: new Date().toISOString().slice(0, 10),
+              title, category: catSel.value, purpose: purposeSel.value,
+              priceRobux: purposeSel.value === 'Open for Commission' ? Math.max(0, Math.round(Number(priceIn.value) || 0)) : 0,
+              excerpt: cleanText(excerptIn.value) || 'Sistem Roblox siap pakai.',
+              code: codeIn.value || '--!strict\n-- Tidak ada kode.', codeFile: codeFileName,
+              authorId: state.session.userId,
+              source: isFounder() ? 'Verified • BloxFolio Labs' : 'Community',
+              priority: isFounder() || state.session.tier === 'pro' || state.session.tier === 'partner' ? 'Fast-Track' : 'Reguler',
+              status: 'Pending', filesCount: validFiles.length, totalMB, thumbnailDataUrl,
+              included: ['Full Source Code', 'Dokumentasi Pemasangan']
+            };
+            const mailObj = {
+              id: 'M-' + Date.now(), createdAtMs: Date.now(), receiptCode: trk,
+              type: 'Moderation', status: 'Pending', ownerId: state.session.userId, workId: wid,
+              title: `Pengajuan Moderasi: ${title}`, note: 'Masuk antrean Staff Workspace.',
+              createdAt: work.createdAt, downloadReady: false
+            };
+            state.works.unshift(work);
+            state.mail = dedupeMailItems([mailObj, ...state.mail]);
+            await cloudSet('works', wid, work);
+            await cloudSet('mail', mailObj.id, mailObj);
+            updateNavbar();
+            closeAllOverlays();
+            showToast(`Karya dikirim ke moderasi (${trk}).`, 'success', 'check-circle-2');
+            if (currentRoute === 'home' || currentRoute === 'showcase' || currentRoute === 'moderator') renderCurrentRoute(false);
+          }
+        }, 'Kirim ke Moderasi')
+      );
+      openOverlay('modal-post');
+    }
+
+    function openUpgradeModal() {
+      const body = document.getElementById('upgrade-body');
+      body.textContent = '';
+      const toggleWrap = el('div', { className: 'flex items-center justify-between flex-wrap gap-2 mb-4' }, [
+        el('div', { className: 'flex gap-2' }, [
+          el('button', { className: `btn btn-sm ${activeUpgradeBilling === 'sub' ? 'btn-primary' : 'btn-surface'}`, onClick: () => { activeUpgradeBilling = 'sub'; openUpgradeModal(); } }, 'Subscription (30 Hari)'),
+          el('button', { className: `btn btn-sm ${activeUpgradeBilling === 'life' ? 'btn-labs' : 'btn-surface'}`, onClick: () => { activeUpgradeBilling = 'life'; openUpgradeModal(); } }, 'Lifetime (~8x Bulanan)')
+        ]),
+        el('span', { className: 'badge badge-warn', text: 'Pembayaran otomatis membutuhkan backend webhook' })
+      ]);
+
+      const userRank = isFounder() ? 99 : (TIER_RANK[state.session.tier] ?? 0);
+      const grid = el('div', { className: 'grid-4' });
+      PLANS.forEach((plan) => {
+        const locked = isFounder() || TIER_RANK[plan.id] <= userRank;
+        const price = activeUpgradeBilling === 'sub' ? plan.subPrice : plan.lifePrice;
+        grid.appendChild(el('div', {
+          className: `plan-card ${plan.id === 'pro' ? 'plan-pro' : plan.id === 'partner' ? 'plan-partner' : ''} ${locked ? 'plan-locked' : ''}`
+        }, [
+          el('strong', { style: 'font-size:1.05rem;', text: plan.name }),
+          el('div', { className: 'num font-bold', style: 'font-size:1.4rem;', text: price === 0 ? 'Gratis' : formatPrice(price) }),
+          el('ul', { className: 'plan-feat-list' }, plan.features.map((f) =>
+            el('li', {}, [icon(f.type === 'star' ? 'star' : 'zap', `lucide-xs ${f.type === 'star' ? 'text-amber' : 'text-cobalt'}`), el('span', { text: f.text })])
+          )),
+          el('button', {
+            className: `btn btn-sm w-full mt-2 ${locked ? 'btn-surface' : plan.id === 'partner' ? 'btn-labs' : 'btn-primary'}`,
+            disabled: locked,
+            onClick: () => showToast(`Permintaan paket ${plan.name} dicatat (pembayaran via backend webhook).`, 'info', 'crown')
+          }, locked ? 'Terkunci / Aktif' : 'Pilih Paket')
+        ]));
+      });
+      body.append(toggleWrap, grid);
+      openOverlay('modal-upgrade');
+    }
+
+    function openMailDrawer() {
+      const body = document.getElementById('mail-body');
+      body.textContent = '';
+      const searchEl = el('input', { className: 'input mono', placeholder: 'Cari kode resi TRK-XXXX...', value: mailSearch });
+      const tabsWrap = el('div', { className: 'flex gap-1 flex-wrap' });
+      const listWrap = el('div', { className: 'flex-col gap-3' });
+
+      const renderList = () => {
+        listWrap.textContent = '';
+        const q = mailSearch.toLowerCase();
+        const deduped = dedupeMailItems(state.mail);
+        const items = deduped.filter((m) => {
+          const canSee = isFounder() || m.ownerId === state.session.userId || (isStaff() && m.type === 'Commission');
+          if (!canSee) return false;
+          if (mailFilter === 'Hold' && m.status !== 'Hold') return false;
+          if (mailFilter !== 'Semua' && mailFilter !== 'Hold' && m.type !== mailFilter) return false;
+          if (q && !`${m.receiptCode} ${m.title} ${m.note}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (!items.length) {
+          listWrap.appendChild(el('div', { className: 'empty-state' }, [
+            icon('inbox', 'lucide-lg text-muted'),
+            el('p', { className: 'text-sm text-sec', text: 'Belum ada surat atau kode resi.' })
+          ]));
+          return;
+        }
+
+        items.forEach((m) => {
+          const actions = el('div', { className: 'flex gap-2 flex-wrap mt-2' });
+          if (m.status === 'Hold' && m.ownerId === state.session.userId) {
+            const resubmitBtn = el('button', {
+              className: 'btn btn-labs btn-sm',
+              onClick: async () => {
+                if (resubmitBtn.disabled) return;
+                resubmitBtn.disabled = true;
+                const patch = { status: 'Pending', note: 'Revisi dikirim ulang ke antrean Staff.' };
+                Object.assign(m, patch);
+                if (m.workId) await cloudSet('works', m.workId, { status: 'Pending' });
+                await cloudSet('mail', m.id, patch);
+                updateNavbar(); renderList();
+                showToast(`Resubmit berhasil (${m.receiptCode}).`, 'success', 'refresh-cw');
+              }
+            }, 'Resubmit');
+            actions.appendChild(resubmitBtn);
+          }
+          if (m.type === 'Commission' && m.status !== 'Completed' && isStaff()) {
+            const completeBtn = el('button', {
+              className: 'btn btn-success btn-sm',
+              onClick: async () => {
+                if (completeBtn.disabled || m.status === 'Completed') return;
+                completeBtn.disabled = true;
+                completeBtn.textContent = 'Memproses...';
+                const fileName = `${m.receiptCode}_Deliverable.md`;
+                const content = `# BloxFolio Deliverable (${m.receiptCode})\n\nStatus: Completed\nJudul: ${m.title}\nNotes: ${m.note}\nNet: ${m.priceRobux || 0} R$ | Gross: ${m.grossRobux || 0} R$\n`;
+                const patch = {
+                  status: 'Completed', downloadReady: true,
+                  downloadFileName: fileName, downloadContent: content,
+                  completedAt: new Date().toISOString().slice(0, 10)
+                };
+                Object.assign(m, patch);
+                state.mail = dedupeMailItems(state.mail);
+                await cloudSet('mail', m.id, patch);
+                updateNavbar(); renderList();
+                showToast(`Komisi ${m.receiptCode} ditandai selesai.`, 'success', 'check-circle-2');
+              }
+            }, 'Tandai Selesai');
+            actions.appendChild(completeBtn);
+          }
+          if (m.downloadReady) {
+            actions.appendChild(el('button', {
+              className: 'btn btn-primary btn-sm',
+              onClick: () => downloadDeliverableFile(m.downloadFileName || `${m.receiptCode}_Deliverable.md`, m.downloadContent || '')
+            }, [icon('download', 'lucide-xs'), 'Unduh File Deliverable']));
+          }
+
+          listWrap.appendChild(el('div', { className: 'card card-pad flex-col gap-2' }, [
+            el('div', { className: 'flex justify-between gap-2 flex-wrap' }, [
+              el('span', { className: 'badge badge-public mono', text: m.receiptCode }),
+              el('div', { className: 'flex gap-1' }, [
+                el('span', { className: 'badge badge-neutral', text: m.type }),
+                el('span', { className: m.status === 'Completed' || m.status === 'Approved' ? 'badge badge-success' : m.status === 'Hold' ? 'badge badge-warn' : m.status === 'Reject' ? 'badge badge-danger' : 'badge badge-info', text: m.status })
+              ])
+            ]),
+            el('strong', { className: 'text-sm', text: m.title }),
+            m.note ? el('p', { className: 'text-xs text-sec', text: m.note }) : null,
+            el('div', { className: 'flex justify-between text-xs text-muted num' }, [
+              el('span', { text: m.createdAt || '-' }),
+              m.priceRobux > 0 ? el('span', { text: formatPrice(m.priceRobux) }) : null
+            ]),
+            actions
+          ]));
+        });
+        refreshIcons(listWrap);
+      };
+
+      activeMailListRenderer = renderList;
+      ['Semua', 'Commission', 'Moderation', 'Hold'].forEach((tab) => {
+        const btn = el('button', {
+          className: `btn btn-sm ${mailFilter === tab ? 'btn-primary' : 'btn-surface'}`,
+          text: tab,
+          onClick: () => {
+            mailFilter = tab;
+            tabsWrap.querySelectorAll('button').forEach((b) => {
+              b.className = `btn btn-sm ${b.textContent === tab ? 'btn-primary' : 'btn-surface'}`;
+            });
+            renderList();
+          }
+        });
+        tabsWrap.appendChild(btn);
+      });
+      searchEl.addEventListener('input', () => {
+        mailSearch = cleanText(searchEl.value);
+        renderList();
+      });
+
+      body.append(searchEl, tabsWrap, listWrap);
+      renderList();
+      openOverlay('drawer-mail');
+    }
+
+    const BRAND_LOGO_STORAGE_KEY = 'bloxfolio_custom_logo_v1';
+    let defaultBrandLogoHtml = '';
+
+    function applyBrandLogo() {
+      const mark = document.querySelector('.brand-mark');
+      if (!mark) return;
+      if (!defaultBrandLogoHtml) defaultBrandLogoHtml = mark.innerHTML;
+
+      let storedLogo = '';
+      try { storedLogo = localStorage.getItem(BRAND_LOGO_STORAGE_KEY) || ''; } catch (_) {}
+      const src = state.studioConfig.customLogoDataUrl || storedLogo;
+
+      if (src && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/.test(src)) {
+        mark.innerHTML = '';
+        const img = el('img', {
+          src,
+          alt: 'BloxFolio Logo',
+          style: 'width:100%;height:100%;object-fit:cover;display:block;'
+        });
+        img.onerror = () => { mark.innerHTML = defaultBrandLogoHtml; };
+        mark.appendChild(img);
+      } else {
+        mark.innerHTML = defaultBrandLogoHtml;
+      }
+    }
+
+    function openPrefsDrawer() {
+      const body = document.getElementById('prefs-body');
+      body.textContent = '';
+      const makeRow = (label, ctrl) => el('div', { className: 'flex items-center justify-between gap-3', style: 'padding:10px 0;border-bottom:1px solid var(--border);' }, [el('span', { className: 'text-sm font-semibold', text: label }), ctrl]);
+
+      const langSel = el('select', { className: 'select', style: 'width:auto;' }, [el('option', { value: 'id', text: 'Indonesia', selected: state.prefs.lang === 'id' }), el('option', { value: 'en', text: 'English', selected: state.prefs.lang === 'en' })]);
+      langSel.addEventListener('change', () => { state.prefs.lang = langSel.value; });
+
+      const curSel = el('select', { className: 'select', style: 'width:auto;' }, [
+        el('option', { value: 'robux', text: 'Robux (R$)', selected: state.prefs.currency === 'robux' }),
+        el('option', { value: 'usd', text: 'USD ($)', selected: state.prefs.currency === 'usd' }),
+        el('option', { value: 'idr', text: 'IDR (Rp)', selected: state.prefs.currency === 'idr' })
+      ]);
+      curSel.addEventListener('change', () => { state.prefs.currency = curSel.value; renderCurrentRoute(false); });
+
+      const themeBtn = el('button', {
+        className: 'btn btn-surface btn-sm',
+        onClick: () => {
+          state.prefs.theme = state.prefs.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', state.prefs.theme);
+          themeBtn.textContent = state.prefs.theme === 'dark' ? 'Dark Mode' : 'Light Mode';
+        }
+      }, state.prefs.theme === 'dark' ? 'Dark Mode' : 'Light Mode');
+
+      const motionCheck = el('input', { type: 'checkbox', checked: state.prefs.reducedMotion });
+      motionCheck.addEventListener('change', () => {
+        state.prefs.reducedMotion = motionCheck.checked;
+        document.body.classList.toggle('reduced-motion', motionCheck.checked);
+      });
+
+      body.append(
+        el('div', { className: 'flex-col gap-2' }, [
+          el('span', { className: 'text-xs font-bold text-muted', text: 'Status Koneksi & Sesi' }),
+          el('div', { className: 'tax-box' }, [
+            el('div', { className: 'flex items-center justify-between gap-2' }, [
+              el('span', { className: 'text-xs text-muted', text: 'Database Cloud' }),
+              el('span', { className: `conn-pill is-${cloudStatus.state}`, text: cloudStatus.label })
+            ]),
+            el('div', { className: 'text-xs text-muted num', style: 'word-break:break-all;', text: `Auth UID: ${authUser?.uid || 'tidak tersedia'}` }),
+            el('div', { className: 'text-xs text-sec num', text: state.session.signedIn ? `Roblox ID: ${state.session.userId} (${state.session.role})` : 'Sesi: Guest (Belum Sign In)' })
+          ])
+        ]),
+        el('div', { className: 'flex-col gap-2' }, [
+          el('span', { className: 'text-xs font-bold text-muted', text: 'Tampilan & Lokalisasi' }),
+          makeRow('Bahasa / Language', langSel),
+          makeRow('Mata Uang / Currency', curSel),
+          makeRow('Tema Antarmuka', themeBtn),
+          makeRow('Reduced Motion', el('label', { className: 'switch' }, [motionCheck, el('span', { className: 'switch-slider' })]))
+        ]),
+        el('div', { className: 'flex-col gap-2' }, [
+          el('span', { className: 'text-xs font-bold text-muted', text: 'Kebutuhan Server untuk Rilis Publik' }),
+          el('ul', { className: 'gap-list' }, [
+            el('li', {}, [icon('server', 'lucide-xs text-amber'), el('span', { text: 'OAuth2 Roblox resmi, webhook pembayaran Gamepass/QRIS, dan penyimpanan video CDN.' })])
+          ])
+        ])
+      );
+
+      if (isStaff()) {
+        const logoInput = el('input', {
+          type: 'file',
+          accept: '.png,.jpg,.jpeg,.webp',
+          style: 'display:none;'
+        });
+        logoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!/\.(png|jpg|jpeg|webp)$/i.test(file.name)) {
+            showToast('Format logo harus .png, .jpg, atau .webp.', 'danger', 'alert-circle');
+            logoInput.value = '';
+            return;
+          }
+          if (file.size > 2 * 1024 * 1024) {
+            showToast('Ukuran file logo maksimal 2 MB.', 'warn', 'alert-circle');
+            logoInput.value = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            const dataUrl = String(ev.target.result || '');
+            state.studioConfig.customLogoDataUrl = dataUrl;
+            try { localStorage.setItem(BRAND_LOGO_STORAGE_KEY, dataUrl); } catch (_) {}
+            applyBrandLogo();
+            await cloudSet('config', 'studio', { customLogoDataUrl: dataUrl });
+            await logAudit('Admin memperbarui logo brand.');
+            showToast('Logo berhasil dipasang!', 'success', 'check');
+            openPrefsDrawer();
+          };
+          reader.readAsDataURL(file);
+        });
+
+        const hasCustomLogo = Boolean(state.studioConfig.customLogoDataUrl || (() => { try { return localStorage.getItem(BRAND_LOGO_STORAGE_KEY); } catch (_) { return ''; } })());
+        const logoPreview = el('div', {
+          style: 'width:40px;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--border-strong);flex-shrink:0;background:#1A56F0;'
+        });
+        const activeMark = document.querySelector('.brand-mark');
+        if (activeMark) logoPreview.innerHTML = activeMark.innerHTML;
+
+        body.appendChild(el('div', { className: 'flex-col gap-2' }, [
+          el('span', { className: 'text-xs font-bold text-amber', text: 'Akses Khusus Admin — Logo Brand' }),
+          el('div', { className: 'tax-box flex-col gap-3' }, [
+            el('div', { className: 'flex items-center gap-3' }, [
+              logoPreview,
+              el('div', { className: 'flex-col', style: 'min-width:0;' }, [
+                el('span', { className: 'text-xs font-semibold', text: hasCustomLogo ? 'Logo kustom aktif' : 'Logo SVG bawaan aktif' }),
+                el('span', { className: 'text-xs text-muted', text: 'PNG / JPG / WEBP (maks. 2 MB)' })
+              ])
+            ]),
+            logoInput,
+            el('div', { className: 'flex gap-2 flex-wrap' }, [
+              el('button', {
+                className: 'btn btn-labs btn-sm',
+                onClick: () => logoInput.click()
+              }, [icon('image-plus', 'lucide-xs'), 'Upload Logo Baru']),
+              hasCustomLogo ? el('button', {
+                className: 'btn btn-surface btn-sm',
+                onClick: async () => {
+                  state.studioConfig.customLogoDataUrl = '';
+                  try { localStorage.removeItem(BRAND_LOGO_STORAGE_KEY); } catch (_) {}
+                  applyBrandLogo();
+                  await cloudSet('config', 'studio', { customLogoDataUrl: '' });
+                  await logAudit('Admin mereset logo ke bawaan.');
+                  showToast('Logo dikembalikan ke bawaan.', 'info', 'rotate-ccw');
+                  openPrefsDrawer();
+                }
+              }, 'Reset ke Bawaan') : null
+            ])
+          ])
+        ]));
+      }
+
+      if (state.session.signedIn) {
+        body.appendChild(el('button', {
+          className: 'btn btn-danger btn-sm w-full',
+          onClick: () => {
+            state.session = { signedIn: false, userId: '', name: 'Guest', handle: '', role: 'Guest', tier: 'starter', billing: 'none', avatarUrl: '' };
+            updateNavbar(); closeAllOverlays(); navigate('home');
+          }
+        }, 'Sign Out'));
+      }
+      openOverlay('drawer-prefs');
+    }
+
+    function openLoginModal() {
+      const body = document.getElementById('login-body');
+      body.textContent = '';
+      const idInput = el('input', { className: 'input num', placeholder: 'Masukkan Roblox UserId Anda' });
+      const statusMsg = el('div', { className: 'text-xs text-muted mb-3' });
+      const btn = el('button', {
+        className: 'btn btn-primary w-full',
+        onClick: async () => {
+          const uid = cleanText(idInput.value).replace(/\D/g, '');
+          if (!uid) { statusMsg.textContent = 'Masukkan angka Roblox UserId yang valid.'; return; }
+          btn.disabled = true; btn.textContent = 'Menghubungkan...';
+          const u = await fetchRobloxUser(uid);
+          const role = uid === FOUNDER_ID ? 'Founder' : 'Creator';
+          const tier = uid === FOUNDER_ID ? 'partner' : 'starter';
+          state.session = { signedIn: true, userId: uid, name: u.name, handle: u.handle, role, tier, billing: 'none', avatarUrl: u.avatarUrl };
+          state.profiles[uid] = { ...state.session, bio: u.bio || '' };
+          await cloudSet('profiles', uid, state.profiles[uid]);
+          updateNavbar(); closeAllOverlays();
+          showToast(`Selamat datang, ${u.name}!`, 'success', 'user-check');
+          renderCurrentRoute(false);
+        }
+      }, 'Masuk dengan Roblox ID');
+      body.append(
+        el('p', { className: 'text-sm text-sec mb-3', text: 'Masukkan Roblox UserId Anda untuk masuk ke BloxFolio.' }),
+        idInput, el('div', { className: 'mt-2' }, [statusMsg]), btn
+      );
+      openOverlay('modal-login');
+    }
+
+    function openCheckoutModal() {
+      const body = document.getElementById('checkout-body');
+      body.textContent = '';
+      if (!checkoutDraft) return;
+      body.appendChild(el('div', { className: 'stepper' }, [
+        el('div', { className: `step-item ${checkoutStep >= 1 ? 'active' : ''}` }, [el('span', { className: 'step-num', text: '1' }), 'Ringkasan']),
+        el('div', { className: 'step-line' }),
+        el('div', { className: `step-item ${checkoutStep >= 2 ? 'active' : ''}` }, [el('span', { className: 'step-num', text: '2' }), 'Payment Hub']),
+        el('div', { className: 'step-line' }),
+        el('div', { className: `step-item ${checkoutStep >= 3 ? 'done' : ''}` }, [el('span', { className: 'step-num', text: '3' }), 'Resi TRK'])
+      ]));
+
+      if (checkoutStep === 1) {
+        body.append(
+          el('div', { className: 'tax-box mb-4' }, [
+            checkoutDraft.referenceTitle ? el('div', { className: 'tax-row' }, [el('span', { className: 'text-sec', text: 'Referensi' }), el('strong', { text: checkoutDraft.referenceTitle })]) : null,
+            el('div', { className: 'tax-row' }, [el('span', { className: 'text-sec', text: 'Kategori' }), el('strong', { text: checkoutDraft.category })]),
+            el('div', { className: 'tax-row' }, [el('span', { className: 'text-sec', text: 'Target Bersih Kreator' }), el('span', { className: 'num', text: formatPrice(checkoutDraft.offerRobux) })]),
+            el('div', { className: 'tax-row total' }, [el('span', { text: 'Total Listing Gamepass (Bruto)' }), el('span', { className: 'num text-amber', text: formatPrice(checkoutDraft.grossRobux) })])
+          ]),
+          el('button', { className: 'btn btn-primary w-full', onClick: () => { checkoutStep = 2; openCheckoutModal(); } }, 'Lanjut ke Payment Hub')
+        );
+      } else if (checkoutStep === 2) {
+        const issueBtn = el('button', {
+          className: 'btn btn-labs',
+          onClick: async () => {
+            if (issueBtn.disabled || checkoutDraft.issuedCode) return;
+            issueBtn.disabled = true; issueBtn.textContent = 'Menerbitkan Resi...';
+            const trk = genReceiptCode();
+            checkoutDraft.issuedCode = trk;
+            const mailObj = {
+              id: 'M-' + Date.now(), createdAtMs: Date.now(),
+              receiptCode: trk, type: 'Commission', status: 'Pending', ownerId: state.session.userId,
+              title: checkoutDraft.referenceTitle ? `Express Order: ${checkoutDraft.referenceTitle}` : `Pesanan Komisi: ${checkoutDraft.category}`,
+              note: checkoutDraft.description, priceRobux: checkoutDraft.offerRobux, grossRobux: checkoutDraft.grossRobux,
+              createdAt: new Date().toISOString().slice(0, 10), readBy: {}, downloadReady: false
+            };
+            state.mail = dedupeMailItems([mailObj, ...state.mail]);
+            await cloudSet('mail', mailObj.id, mailObj);
+            await logAudit(`Commission ${trk} (${checkoutDraft.offerRobux} R$)`);
+            checkoutStep = 3; openCheckoutModal();
+          }
+        }, 'Terbitkan Resi TRK-XXXX');
+
+        body.append(
+          el('div', { className: 'alert-box alert-warn mb-4' }, [
+            icon('alert-triangle', 'lucide-sm'),
+            el('span', { text: `Payment Hub status: ${state.studioConfig.paymentHubStatus}. Konfirmasi ini menerbitkan resi pesanan TRK-XXXX tanpa menarik dana otomatis.` })
+          ]),
+          el('div', { className: 'flex justify-between gap-2' }, [
+            el('button', { className: 'btn btn-surface', onClick: () => { checkoutStep = 1; openCheckoutModal(); } }, 'Kembali'),
+            issueBtn
+          ])
+        );
+      } else {
+        body.append(
+          el('div', { className: 'tax-box mb-4', style: 'text-align:center;' }, [
+            el('span', { className: 'text-xs text-muted', text: 'Kode Resi Pesanan Anda' }),
+            el('div', { className: 'mono font-bold text-amber', style: 'font-size:1.6rem;', text: checkoutDraft.issuedCode })
+          ]),
+          el('button', { className: 'btn btn-primary w-full', onClick: () => { closeAllOverlays(); openMailDrawer(); } }, 'Buka In-Web Mail')
+        );
+      }
+      openOverlay('modal-checkout');
+    }
+
+    function openReportModal(work) {
+      const body = document.getElementById('report-body');
+      body.textContent = '';
+      const sevSelect = el('select', { className: 'select' }, [
+        el('option', { value: 'Sedang', text: 'Tingkat: Sedang' }),
+        el('option', { value: 'Tinggi', text: 'Tingkat: Tinggi (Keamanan)' })
+      ]);
+      const reasonIn = el('textarea', { className: 'textarea', placeholder: 'Jelaskan alasan laporan...' });
+      body.append(
+        el('p', { className: 'text-xs text-muted mb-3 font-semibold', text: `Target: ${work.id}` }),
+        el('div', { className: 'mb-3' }, [sevSelect]),
+        el('div', { className: 'mb-3' }, [reasonIn]),
+        el('button', {
+          className: 'btn btn-danger w-full',
+          onClick: async () => {
+            const rep = {
+              id: 'REP-' + Date.now(), workId: work.id,
+              severity: sevSelect.value, reason: cleanText(reasonIn.value) || 'Laporan pengguna',
+              createdAt: new Date().toISOString().slice(0, 10)
+            };
+            state.reports.unshift(rep);
+            await cloudSet('reports', rep.id, rep);
+            closeAllOverlays();
+            showToast('Laporan dikirim ke Staff Workspace.', 'success', 'flag');
+          }
+        }, 'Kirim Laporan')
+      );
+      openOverlay('modal-report');
+    }
+
+    /* ========================================================================
+       16. GLOBAL EVENTS & BOOTSTRAP
+       ======================================================================== */
+    function bindGlobalEvents() {
+      document.getElementById('brand-home-btn').addEventListener('click', () => navigate('home'));
+      document.getElementById('btn-post-work').addEventListener('click', () => openPostWorkModal());
+      document.getElementById('btn-mail').addEventListener('click', () => openMailDrawer());
+      document.getElementById('btn-prefs').addEventListener('click', () => openPrefsDrawer());
+      document.getElementById('footer-upgrade-btn').addEventListener('click', () => openUpgradeModal());
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.toggle('open');
+        syncLenisLock();
+      });
+      document.getElementById('overlay-backdrop').addEventListener('click', () => closeAllOverlays());
+      document.querySelectorAll('[data-close-overlay]').forEach((btn) => {
+        btn.addEventListener('click', () => closeAllOverlays());
+      });
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        e.preventDefault();
+        if (href.slice(1).split('/')[0] === 'commission') expressOrderRef = null;
+        document.getElementById('mobile-nav').classList.remove('open');
+        syncLenisLock();
+        navigate(href.slice(1));
+      });
+      window.addEventListener('hashchange', () => {
+        const h = (window.location.hash || '#home').slice(1);
+        navigate(h, true);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllOverlays();
+      });
+    }
+
+    function initLenisAndGsap() {
+      try {
+        if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+        if (window.gsap && window.Flip) gsap.registerPlugin(window.Flip);
+        if (window.Lenis && !state.prefs.reducedMotion && !lenisInstance) {
+          lenisInstance = new Lenis({ duration: 1.05, smoothWheel: true });
+          const raf = (time) => { lenisInstance.raf(time); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+        }
+      } catch (_) {}
+    }
+
+    function bootstrap() {
+      applyBrandLogo();
+      bindGlobalEvents();
+      updateNavbar();
+      const startHash = (() => { try { return (window.location.hash || '#home').slice(1); } catch (_) { return 'home'; } })();
+      navigate(startHash, true);
+      refreshIcons();
+      initCloud();
+      setTimeout(() => { initLenisAndGsap(); refreshIcons(); }, 400);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootstrap);
+    else bootstrap();
+  </script>
+</body>
+</html>
