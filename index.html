@@ -1027,7 +1027,17 @@
     const FOUNDER_ID = '10599027811';
     const GEMINI_API_KEY = ''; // Diisi melalui backend proxy atau environment server saat produksi
     const GEMINI_MODEL = 'gemini-3-flash-preview';
-    const ALLOWED_EXT = ['.webp', '.png', '.jpg', '.mp4', '.webm', '.luau', '.lua', '.md'];
+    const ALLOWED_EXT = [
+    '.webp',
+    '.png',
+    '.jpg',
+    '.jpeg',
+    '.mp4',
+    '.webm',
+    '.luau',
+    '.lua',
+    '.md'
+];
     const BLOCKED_EXT = ['.rbxl', '.rbxm', '.exe', '.zip', '.rar', '.svg'];
     const TIER_RANK = { starter: 0, plus: 1, pro: 2, partner: 3 };
     const TIER_QUOTAS = {
@@ -1878,7 +1888,7 @@ async function cloudSet(colName, docId, patch) {
       const author = getProfile(work.authorId);
       const card = el('article', { className: `work-card reveal-item ${isLabs ? 'is-labs' : ''}` });
       const media = el('div', { className: 'work-media' });
-      if (work.thumbnailDataUrl && /^data:image\//.test(work.thumbnailDataUrl)) {
+      if (work.thumbnailDataUrl && /^(data:image\/|https?:\/\/)/.test(work.thumbnailDataUrl)) {
         media.appendChild(el('img', { src: work.thumbnailDataUrl, alt: work.title }));
       } else {
         const c = el('canvas');
@@ -2292,7 +2302,7 @@ async function cloudSet(colName, docId, patch) {
         ]));
 
         const refThumb = el('div', { className: 'ref-thumb' });
-        if (ref.thumbnailDataUrl && /^data:image\//.test(ref.thumbnailDataUrl)) {
+        if (ref.thumbnailDataUrl && /^(data:image\/|https?:\/\/)/.test(ref.thumbnailDataUrl)) {
           refThumb.appendChild(el('img', { src: ref.thumbnailDataUrl, alt: ref.title }));
         } else {
           const c = el('canvas');
@@ -2745,7 +2755,7 @@ async function cloudSet(colName, docId, patch) {
             const scan = runLocalHeuristicAudit(w);
             const audit = w.aiAudit || null;
             const mediaBox = el('div', { className: 'inspector-media' });
-            if (w.thumbnailDataUrl && /^data:image\//.test(w.thumbnailDataUrl)) {
+            if (w.thumbnailDataUrl && /^(data:image\/|https?:\/\/)/.test(w.thumbnailDataUrl)) {
               mediaBox.appendChild(el('img', { src: w.thumbnailDataUrl, alt: w.title }));
             } else {
               const c = el('canvas'); mediaBox.appendChild(c);
@@ -2896,7 +2906,7 @@ async function cloudSet(colName, docId, patch) {
       body.textContent = '';
 
       const mediaBox = el('div', { className: 'inspector-media' });
-      if (work.thumbnailDataUrl && /^data:image\//.test(work.thumbnailDataUrl)) {
+      if (work.thumbnailDataUrl && /^(data:image\/|https?:\/\/)/.test(work.thumbnailDataUrl)) {
         mediaBox.appendChild(el('img', { src: work.thumbnailDataUrl, alt: work.title }));
       } else {
         const c = el('canvas'); mediaBox.appendChild(c);
@@ -2974,155 +2984,627 @@ async function cloudSet(colName, docId, patch) {
     }
 
     function openPostWorkModal() {
-      if (!state.session.signedIn) {
-        showToast('Sign In dengan Roblox UserId Anda untuk mengunggah karya.', 'warn', 'log-in');
-        openLoginModal(); return;
-      }
-      const quota = TIER_QUOTAS[state.session.tier] || TIER_QUOTAS.starter;
-      const body = document.getElementById('post-body');
-      const foot = document.getElementById('post-foot');
-      body.textContent = ''; foot.textContent = '';
+    if (!state.session.signedIn) {
+        showToast(
+            'Sign In dengan Roblox UserId Anda untuk mengunggah karya.',
+            'warn',
+            'log-in'
+        );
+        openLoginModal();
+        return;
+    }
 
-      const titleIn = el('input', { className: 'input', placeholder: 'Judul sistem utuh (mis: Modular Inventory System)' });
-      const catSel = el('select', { className: 'select' }, ['Full Systems', 'UI & HUD', 'Maps & Builds', 'Asset Packs'].map((x) => el('option', { value: x, text: x })));
-      const purposeSel = el('select', { className: 'select' }, [
+    const quota = TIER_QUOTAS[state.session.tier] || TIER_QUOTAS.starter;
+    const body = document.getElementById('post-body');
+    const foot = document.getElementById('post-foot');
+
+    body.textContent = '';
+    foot.textContent = '';
+
+    const titleIn = el('input', {
+        className: 'input',
+        placeholder: 'Judul sistem utuh (mis: Modular Inventory System)'
+    });
+
+    const catSel = el(
+        'select',
+        { className: 'select' },
+        ['Full Systems', 'UI & HUD', 'Maps & Builds', 'Asset Packs']
+            .map((x) => el('option', { value: x, text: x }))
+    );
+
+    const purposeSel = el('select', { className: 'select' }, [
         el('option', { value: 'Showcase Only', text: 'Showcase Only' }),
         el('option', { value: 'Free / Open-Source', text: 'Free / Open-Source' }),
-        el('option', { value: 'Open for Commission', text: 'Open for Commission (Pro / Partner / Labs)' })
-      ]);
-      const priceIn = el('input', { className: 'input num', type: 'number', value: 0, min: 0, disabled: true });
-      purposeSel.addEventListener('change', () => {
+        el('option', {
+            value: 'Open for Commission',
+            text: 'Open for Commission (Pro / Partner / Labs)'
+        })
+    ]);
+
+    const priceIn = el('input', {
+        className: 'input num',
+        type: 'number',
+        value: 0,
+        min: 0,
+        disabled: true
+    });
+
+    purposeSel.addEventListener('change', () => {
         const canComm = isFounder() || quota.canCommission;
+
         if (purposeSel.value === 'Open for Commission' && !canComm) {
-          showToast('Opsi Open for Commission khusus Creator Pro, Studio Partner, atau BloxFolio Labs.', 'warn', 'lock');
-          purposeSel.value = 'Showcase Only';
+            showToast(
+                'Opsi Open for Commission khusus Creator Pro, Studio Partner, atau BloxFolio Labs.',
+                'warn',
+                'lock'
+            );
+            purposeSel.value = 'Showcase Only';
         }
+
         priceIn.disabled = purposeSel.value !== 'Open for Commission';
-      });
-      const excerptIn = el('textarea', { className: 'textarea', placeholder: 'Jelaskan fitur utama, kompatibilitas, dan apa saja yang termasuk...' });
-      const codeIn = el('textarea', { className: 'textarea mono', style: 'min-height:130px;font-size:0.78rem;', placeholder: '--!strict\n-- Paste kode Luau atau unggah file .luau di atas' });
+    });
 
-      const secAlert = el('div', { className: 'alert-box alert-danger', style: 'display:none;' });
-      const fileListEl = el('div', { className: 'flex-col gap-1 mt-2' });
-      let validFiles = [];
-      let thumbnailDataUrl = '';
-      let codeFileName = 'MainModule.luau';
+    const excerptIn = el('textarea', {
+        className: 'textarea',
+        placeholder: 'Jelaskan fitur utama, kompatibilitas, dan apa saja yang termasuk...'
+    });
 
-      const fileInput = el('input', { type: 'file', multiple: true, style: 'display:none;', accept: ALLOWED_EXT.join(',') });
-      const validateFiles = (files) => {
+    const codeIn = el('textarea', {
+        className: 'textarea mono',
+        style: 'min-height:130px;font-size:0.78rem;',
+        placeholder: '--!strict\n-- Paste kode Luau atau unggah file .luau di atas'
+    });
+
+    const secAlert = el('div', {
+        className: 'alert-box alert-danger',
+        style: 'display:none;'
+    });
+
+    const fileListEl = el('div', {
+        className: 'flex-col gap-1 mt-2'
+    });
+
+    let validFiles = [];
+    let thumbnailFile = null;
+    let codeFileName = 'MainModule.luau';
+    let submitInProgress = false;
+
+    const SUPABASE_STORAGE_BUCKET = 'bloxfolio-works';
+
+    const fileInput = el('input', {
+        type: 'file',
+        multiple: true,
+        style: 'display:none;',
+        accept: ALLOWED_EXT.join(',')
+    });
+
+
+    /* ================================================================
+       FILE READER — BASE64 FALLBACK
+       ================================================================ */
+
+    const fileToDataUrl = (file) => {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+
+            reader.onload = () => {
+                if (typeof reader.result !== 'string') {
+                    reject(new Error('Hasil pembacaan gambar tidak valid.'));
+                    return;
+                }
+
+                resolve(reader.result);
+            };
+
+            reader.onerror = () => {
+                reject(reader.error || new Error('Gagal membaca file gambar.'));
+            };
+
+            reader.readAsDataURL(file);
+        });
+    };
+
+
+    /* ================================================================
+       SUPABASE STORAGE — NATIVE FETCH UPLOAD
+       ================================================================ */
+
+    const uploadImageToStorage = async (file, workId) => {
+        const extension = '.' + file.name.split('.').pop().toLowerCase();
+
+        const mimeTypes = {
+            '.png': 'image/png',
+            '.jpg': 'image/jpeg',
+            '.jpeg': 'image/jpeg',
+            '.webp': 'image/webp'
+        };
+
+        const contentType = mimeTypes[extension];
+
+        if (!contentType) {
+            throw new Error(
+                `Format gambar tidak didukung: ${extension}`
+            );
+        }
+
+        // Sanitasi identitas untuk struktur folder.
+        const safeUserId = String(state.session.userId || 'creator')
+            .replace(/[^a-zA-Z0-9_-]/g, '')
+            .slice(0, 48) || 'creator';
+
+        // Nama unik untuk menghindari benturan file.
+        const uniqueId = (
+            window.crypto &&
+            typeof window.crypto.randomUUID === 'function'
+        )
+            ? window.crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+        const fileName = `${Date.now()}-${uniqueId}${extension}`;
+
+        // Struktur folder Storage.
+        const objectPath = `works/${safeUserId}/${workId}/${fileName}`;
+
+        // Encode setiap bagian path.
+        const encodedPath = objectPath
+            .split('/')
+            .map((part) => encodeURIComponent(part))
+            .join('/');
+
+        const baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+
+        const uploadEndpoint =
+            `${baseUrl}/storage/v1/object/` +
+            `${SUPABASE_STORAGE_BUCKET}/${encodedPath}`;
+
+        // Upload binary file secara langsung.
+        const response = await fetch(uploadEndpoint, {
+            method: 'POST',
+
+            headers: {
+                'apikey': SUPABASE_KEY,
+                'Content-Type': contentType,
+                'cache-control': '3600'
+            },
+
+            body: file
+        });
+
+        const responseText = await response.text();
+
+        if (!response.ok) {
+            let errorMessage = responseText;
+
+            try {
+                const errorData = JSON.parse(responseText);
+
+                errorMessage =
+                    errorData.message ||
+                    errorData.error ||
+                    errorData.statusCode ||
+                    responseText;
+            } catch (_) {}
+
+            throw new Error(
+                `Storage HTTP ${response.status}: ${errorMessage}`
+            );
+        }
+
+        // URL publik untuk ditampilkan di seluruh UI.
+        const publicUrl =
+            `${baseUrl}/storage/v1/object/public/` +
+            `${SUPABASE_STORAGE_BUCKET}/${encodedPath}`;
+
+        console.info(
+            '[BloxFolio Storage] Upload berhasil:',
+            publicUrl
+        );
+
+        return publicUrl;
+    };
+
+
+    /* ================================================================
+       FILE VALIDATION
+       ================================================================ */
+
+    const validateFiles = (files) => {
         secAlert.style.display = 'none';
         fileListEl.textContent = '';
+
         const arr = Array.from(files || []);
-        for (const f of arr) {
-          const ext = '.' + f.name.split('.').pop().toLowerCase();
-          if (BLOCKED_EXT.includes(ext) || !ALLOWED_EXT.includes(ext)) {
-            secAlert.textContent = `DITOLAK (Zero-Trust): File "${f.name}" berekstensi ${ext} dilarang keras demi keamanan.`;
+
+        thumbnailFile = null;
+        validFiles = [];
+
+        for (const file of arr) {
+            const ext = '.' + file.name.split('.').pop().toLowerCase();
+
+            if (BLOCKED_EXT.includes(ext) || !ALLOWED_EXT.includes(ext)) {
+                secAlert.textContent =
+                    `DITOLAK (Zero-Trust): File "${file.name}" ` +
+                    `berekstensi ${ext} dilarang keras demi keamanan.`;
+
+                secAlert.style.display = 'flex';
+                fileInput.value = '';
+                return;
+            }
+        }
+
+        if (arr.length > quota.files) {
+            secAlert.textContent =
+                `Melebihi kuota tier (${quota.files} file).`;
+
             secAlert.style.display = 'flex';
             fileInput.value = '';
-            validFiles = [];
             return;
-          }
         }
-        if (arr.length > quota.files) {
-          secAlert.textContent = `Melebihi kuota tier (${quota.files} file).`;
-          secAlert.style.display = 'flex';
-          fileInput.value = ''; return;
-        }
-        validFiles = arr.map((f) => ({ name: f.name, sizeMB: f.size / (1024 * 1024), file: f }));
+
+        validFiles = arr.map((file) => ({
+            name: file.name,
+            sizeMB: file.size / (1024 * 1024),
+            file
+        }));
+
+        // Ambil gambar pertama sebagai thumbnail utama.
+        const imageItem = validFiles.find((item) =>
+            /\.(png|jpe?g|webp)$/i.test(item.name)
+        );
+
+        thumbnailFile = imageItem ? imageItem.file : null;
+
         validFiles.forEach((item) => {
-          let note = 'Siap diunggah';
-          if (/\.(png|jpg|webp)$/i.test(item.name)) {
-            const reader = new FileReader();
-            reader.onload = (ev) => { thumbnailDataUrl = ev.target.result; };
-            reader.readAsDataURL(item.file);
-            note = 'Thumbnail siap';
-          } else if (/\.(luau|lua)$/i.test(item.name)) {
-            codeFileName = item.name;
-            const reader = new FileReader();
-            reader.onload = (ev) => { codeIn.value = String(ev.target.result || ''); };
-            reader.readAsText(item.file);
-            note = 'Kode dimuat';
-          }
-          fileListEl.appendChild(el('div', { className: 'flex justify-between text-xs text-success num' }, [
-            el('span', { text: `Terverifikasi: ${item.name} — ${note}` }),
-            el('span', { text: `${item.sizeMB.toFixed(2)} MB` })
-          ]));
+            let note = 'Siap diunggah';
+
+            if (/\.(png|jpe?g|webp)$/i.test(item.name)) {
+                note = item.file === thumbnailFile
+                    ? 'Thumbnail utama siap'
+                    : 'Gambar tambahan (bukan thumbnail)';
+            } else if (/\.(luau|lua)$/i.test(item.name)) {
+                codeFileName = item.name;
+
+                const reader = new FileReader();
+
+                reader.onload = (event) => {
+                    codeIn.value = String(event.target.result || '');
+                };
+
+                reader.readAsText(item.file);
+
+                note = 'Kode dimuat';
+            }
+
+            fileListEl.appendChild(
+                el('div', {
+                    className: 'flex justify-between text-xs text-success num'
+                }, [
+                    el('span', {
+                        text: `Terverifikasi: ${item.name} — ${note}`
+                    }),
+
+                    el('span', {
+                        text: `${item.sizeMB.toFixed(2)} MB`
+                    })
+                ])
+            );
         });
-      };
+    };
 
-      fileInput.addEventListener('change', (e) => validateFiles(e.target.files));
-      fileInput.addEventListener('click', (e) => e.stopPropagation());
 
-      const dropzone = el('div', {
+    fileInput.addEventListener('change', (event) => {
+        validateFiles(event.target.files);
+    });
+
+    fileInput.addEventListener('click', (event) => {
+        event.stopPropagation();
+    });
+
+
+    /* ================================================================
+       DROPZONE
+       ================================================================ */
+
+    const dropzone = el('div', {
         className: 'dropzone',
-        onClick: (e) => { if (e.target !== fileInput) fileInput.click(); },
-        onDragover: (e) => { e.preventDefault(); dropzone.classList.add('dragover'); },
-        onDragleave: () => dropzone.classList.remove('dragover'),
-        onDrop: (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); validateFiles(e.dataTransfer.files); }
-      }, [
+
+        onClick: (event) => {
+            if (event.target !== fileInput) {
+                fileInput.click();
+            }
+        },
+
+        onDragover: (event) => {
+            event.preventDefault();
+            dropzone.classList.add('dragover');
+        },
+
+        onDragleave: () => {
+            dropzone.classList.remove('dragover');
+        },
+
+        onDrop: (event) => {
+            event.preventDefault();
+            dropzone.classList.remove('dragover');
+            validateFiles(event.dataTransfer.files);
+        }
+
+    }, [
         icon('upload-cloud', 'lucide-lg text-cobalt'),
-        el('p', { className: 'text-sm font-semibold mt-2', text: 'Klik/tarik screenshot (.png/.jpg/.webp) atau skrip (.luau/.lua/.md)' }),
-        el('p', { className: 'text-xs text-muted mt-1 num', text: `Diizinkan: ${ALLOWED_EXT.join(', ')} (Kuota: ${quota.files} file / ${quota.mb} MB)` }),
+
+        el('p', {
+            className: 'text-sm font-semibold mt-2',
+            text: 'Klik/tarik screenshot (.png/.jpg/.jpeg/.webp) atau skrip (.luau/.lua/.md)'
+        }),
+
+        el('p', {
+            className: 'text-xs text-muted mt-1 num',
+            text: `Diizinkan: ${ALLOWED_EXT.join(', ')} (Kuota: ${quota.files} file / ${quota.mb} MB)`
+        }),
+
         fileInput
-      ]);
+    ]);
 
-      body.append(
+
+    /* ================================================================
+       MODAL BODY
+       ================================================================ */
+
+    body.append(
         el('div', { className: 'flex-col gap-3' }, [
-          el('div', { className: 'grid-2' }, [
-            el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Judul Karya' }), titleIn]),
-            el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Kategori' }), catSel])
-          ]),
-          el('div', { className: 'grid-2' }, [
-            el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Tujuan Listing' }), purposeSel]),
-            el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Harga Mulai (R$)' }), priceIn])
-          ]),
-          el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Ringkasan Karya' }), excerptIn]),
-          dropzone, secAlert, fileListEl,
-          el('label', { className: 'field' }, [el('span', { className: 'field-label', text: 'Kode Luau' }), codeIn])
-        ])
-      );
 
-      foot.append(
-        el('button', { className: 'btn btn-surface btn-sm', onClick: () => closeAllOverlays() }, 'Batal'),
-        el('button', {
-          className: 'btn btn-primary btn-sm',
-          onClick: async () => {
+            el('div', { className: 'grid-2' }, [
+                el('label', { className: 'field' }, [
+                    el('span', {
+                        className: 'field-label',
+                        text: 'Judul Karya'
+                    }),
+                    titleIn
+                ]),
+
+                el('label', { className: 'field' }, [
+                    el('span', {
+                        className: 'field-label',
+                        text: 'Kategori'
+                    }),
+                    catSel
+                ])
+            ]),
+
+            el('div', { className: 'grid-2' }, [
+                el('label', { className: 'field' }, [
+                    el('span', {
+                        className: 'field-label',
+                        text: 'Tujuan Listing'
+                    }),
+                    purposeSel
+                ]),
+
+                el('label', { className: 'field' }, [
+                    el('span', {
+                        className: 'field-label',
+                        text: 'Harga Mulai (R$)'
+                    }),
+                    priceIn
+                ])
+            ]),
+
+            el('label', { className: 'field' }, [
+                el('span', {
+                    className: 'field-label',
+                    text: 'Ringkasan Karya'
+                }),
+                excerptIn
+            ]),
+
+            dropzone,
+            secAlert,
+            fileListEl,
+
+            el('label', { className: 'field' }, [
+                el('span', {
+                    className: 'field-label',
+                    text: 'Kode Luau'
+                }),
+                codeIn
+            ])
+        ])
+    );
+
+
+    /* ================================================================
+       SUBMIT — STORAGE UPLOAD + BASE64 FALLBACK
+       ================================================================ */
+
+    const submitButton = el('button', {
+        className: 'btn btn-primary btn-sm',
+
+        onClick: async () => {
+            if (submitInProgress) return;
+
             const title = cleanText(titleIn.value);
-            if (!title) { showToast('Judul karya wajib diisi.', 'warn', 'alert-circle'); return; }
-            const wid = 'BF-' + Math.floor(100 + Math.random() * 899);
-            const trk = genReceiptCode();
-            const totalMB = Number(validFiles.reduce((s, f) => s + f.sizeMB, 0).toFixed(2));
-            const work = {
-              id: wid, createdAtMs: Date.now(), createdAt: new Date().toISOString().slice(0, 10),
-              title, category: catSel.value, purpose: purposeSel.value,
-              priceRobux: purposeSel.value === 'Open for Commission' ? Math.max(0, Math.round(Number(priceIn.value) || 0)) : 0,
-              excerpt: cleanText(excerptIn.value) || 'Sistem Roblox siap pakai.',
-              code: codeIn.value || '--!strict\n-- Tidak ada kode.', codeFile: codeFileName,
-              authorId: state.session.userId,
-              source: isFounder() ? 'Verified • BloxFolio Labs' : 'Community',
-              priority: isFounder() || state.session.tier === 'pro' || state.session.tier === 'partner' ? 'Fast-Track' : 'Reguler',
-              status: 'Pending', filesCount: validFiles.length, totalMB, thumbnailDataUrl,
-              included: ['Full Source Code', 'Dokumentasi Pemasangan']
-            };
-            const mailObj = {
-              id: 'M-' + Date.now(), createdAtMs: Date.now(), receiptCode: trk,
-              type: 'Moderation', status: 'Pending', ownerId: state.session.userId, workId: wid,
-              title: `Pengajuan Moderasi: ${title}`, note: 'Masuk antrean Staff Workspace.',
-              createdAt: work.createdAt, downloadReady: false
-            };
-            state.works.unshift(work);
-            state.mail = dedupeMailItems([mailObj, ...state.mail]);
-            await cloudSet('works', wid, work);
-            await cloudSet('mail', mailObj.id, mailObj);
-            updateNavbar();
-            closeAllOverlays();
-            showToast(`Karya dikirim ke moderasi (${trk}).`, 'success', 'check-circle-2');
-            if (currentRoute === 'home' || currentRoute === 'showcase' || currentRoute === 'moderator') renderCurrentRoute(false);
-          }
-        }, 'Kirim ke Moderasi')
-      );
-      openOverlay('modal-post');
-    }
+
+            if (!title) {
+                showToast(
+                    'Judul karya wajib diisi.',
+                    'warn',
+                    'alert-circle'
+                );
+                return;
+            }
+
+            submitInProgress = true;
+            submitButton.disabled = true;
+
+            try {
+                const wid = 'BF-' + Math.floor(100 + Math.random() * 899);
+                const trk = genReceiptCode();
+
+                const totalMB = Number(
+                    validFiles.reduce((sum, file) => sum + file.sizeMB, 0)
+                        .toFixed(2)
+                );
+
+                let thumbnailValue = '';
+                let usedBase64Fallback = false;
+
+                // Upload gambar terlebih dahulu sebelum menyimpan work.
+                if (thumbnailFile) {
+                    try {
+                        thumbnailValue = await uploadImageToStorage(
+                            thumbnailFile,
+                            wid
+                        );
+
+                    } catch (uploadError) {
+                        // Storage gagal: gunakan mekanisme Base64 lama.
+                        console.warn(
+                            '[BloxFolio] Storage upload gagal. Menggunakan fallback Base64:',
+                            uploadError
+                        );
+
+                        thumbnailValue = await fileToDataUrl(thumbnailFile);
+
+                        usedBase64Fallback = true;
+                    }
+                }
+
+                // Objek work tetap menggunakan struktur lama.
+                // Hanya nilai thumbnailDataUrl yang berubah menjadi URL.
+                const work = {
+                    id: wid,
+                    createdAtMs: Date.now(),
+                    createdAt: new Date().toISOString().slice(0, 10),
+
+                    title,
+                    category: catSel.value,
+                    purpose: purposeSel.value,
+
+                    priceRobux:
+                        purposeSel.value === 'Open for Commission'
+                            ? Math.max(0, Math.round(Number(priceIn.value) || 0))
+                            : 0,
+
+                    excerpt:
+                        cleanText(excerptIn.value) ||
+                        'Sistem Roblox siap pakai.',
+
+                    code:
+                        codeIn.value ||
+                        '--!strict\n-- Tidak ada kode.',
+
+                    codeFile: codeFileName,
+                    authorId: state.session.userId,
+
+                    source: isFounder()
+                        ? 'Verified • BloxFolio Labs'
+                        : 'Community',
+
+                    priority:
+                        isFounder() ||
+                        state.session.tier === 'pro' ||
+                        state.session.tier === 'partner'
+                            ? 'Fast-Track'
+                            : 'Reguler',
+
+                    status: 'Pending',
+                    filesCount: validFiles.length,
+                    totalMB,
+
+                    thumbnailDataUrl: thumbnailValue,
+
+                    included: [
+                        'Full Source Code',
+                        'Dokumentasi Pemasangan'
+                    ]
+                };
+
+                const mailObj = {
+                    id: 'M-' + Date.now(),
+                    createdAtMs: Date.now(),
+                    receiptCode: trk,
+
+                    type: 'Moderation',
+                    status: 'Pending',
+
+                    ownerId: state.session.userId,
+                    workId: wid,
+
+                    title: `Pengajuan Moderasi: ${title}`,
+                    note: 'Masuk antrean Staff Workspace.',
+
+                    createdAt: work.createdAt,
+                    downloadReady: false
+                };
+
+                // Pertahankan mekanisme state dan database sebelumnya.
+                state.works.unshift(work);
+
+                state.mail = dedupeMailItems([
+                    mailObj,
+                    ...state.mail
+                ]);
+
+                await cloudSet('works', wid, work);
+                await cloudSet('mail', mailObj.id, mailObj);
+
+                updateNavbar();
+                closeAllOverlays();
+
+                if (usedBase64Fallback) {
+                    showToast(
+                        `Karya dikirim (${trk}). Thumbnail menggunakan fallback Base64.`,
+                        'warn',
+                        'image'
+                    );
+                } else {
+                    showToast(
+                        `Karya dikirim ke moderasi (${trk}).`,
+                        'success',
+                        'check-circle-2'
+                    );
+                }
+
+                if (
+                    currentRoute === 'home' ||
+                    currentRoute === 'showcase' ||
+                    currentRoute === 'moderator'
+                ) {
+                    renderCurrentRoute(false);
+                }
+
+            } catch (error) {
+                console.error(
+                    '[BloxFolio] Gagal mengirim karya:',
+                    error
+                );
+
+                showToast(
+                    'Pengiriman gagal. Periksa koneksi dan coba kembali.',
+                    'warn',
+                    'alert-circle'
+                );
+
+            } finally {
+                submitInProgress = false;
+                submitButton.disabled = false;
+            }
+        }
+
+    }, 'Kirim ke Moderasi');
+
+
+    foot.append(
+        el('button', {
+            className: 'btn btn-surface btn-sm',
+            onClick: () => closeAllOverlays()
+        }, 'Batal'),
+
+        submitButton
+    );
+
+    openOverlay('modal-post');
+}
 
     function openUpgradeModal() {
       const body = document.getElementById('upgrade-body');
