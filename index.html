@@ -3350,21 +3350,117 @@
   </script>
   <script src="https://jsdelivr.net"></script>
 <script>
-  const SUPABASE_URL = 'https://icaoddwfqdjvzuzkpauf.supabase.co/rest/v1/';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_2SrUP1pJyiiR9m67v1I4sg_rYx41spY';
+  const SUPABASE_URL = 'TEMPEL_PROJECT_URL_ANDA_DI_SINI';
+  const SUPABASE_PUBLISHABLE_KEY = 'TEMPEL_SB_PUBLISHABLE_KEY_ANDA_DI_SINI';
 
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  async function cekKoneksiBackend() {
-    const { data, error } = await supabaseClient.from('works').select('*');
-    if (error) {
-      console.error('Koneksi Supabase gagal:', error.message);
-    } else {
-      console.log('Backend BloxFolio terhubung! Jumlah karya:', data.length);
+  const BloxFolioBackend = {
+    // 1. SIGN IN ROBLOX USERID (Simpan/Ambil Profil Kreator)
+    async signInRoblox(userId, username) {
+      const { data: existingUser } = await db
+        .from('profiles')
+        .select('*')
+        .eq('roblox_user_id', userId)
+        .single();
+
+      if (existingUser) return existingUser;
+
+      const { data, error } = await db
+        .from('profiles')
+        .insert([{ roblox_user_id: userId, username: username, role_tier: 'Starter' }])
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+
+    // 2. POST WORK — ZERO-TRUST UPLOAD (Unggah File & Simpan Karya)
+    async uploadWork({ creatorId, title, description, priceRobux, explorerTree, luauSnippet, file }) {
+      let publicFileUrl = null;
+
+      if (file) {
+        const fileName = `${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
+        const { error: uploadError } = await db.storage
+          .from('bloxfolio-works')
+          .upload(fileName, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = db.storage
+          .from('bloxfolio-works')
+          .getPublicUrl(fileName);
+
+        publicFileUrl = urlData.publicUrl;
+      }
+
+      const { data, error } = await db
+        .from('works')
+        .insert([{
+          creator_id: creatorId,
+          title,
+          description,
+          price_robux: priceRobux || 150,
+          explorer_tree: explorerTree,
+          luau_snippet: luauSnippet,
+          media_urls: publicFileUrl ? [publicFileUrl] : []
+        }])
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+
+    // Ambil Semua Karya untuk Tampilan Utama
+    async getAllWorks() {
+      const { data, error } = await db
+        .from('works')
+        .select('*, profiles(username, role_tier, is_verified)')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      return data;
+    },
+
+    // 3. COMMISSION CHECKOUT & TRACKING (Buat Resi TRK-XXXX)
+    async createCommission({ workId, buyerRobloxId, totalRobux }) {
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const trackingCode = `TRK-${randomNum}`;
+
+      const { data, error } = await db
+        .from('commissions')
+        .insert([{
+          tracking_code: trackingCode,
+          work_id: workId,
+          buyer_roblox_id: buyerRobloxId,
+          total_robux: totalRobux
+        }])
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+
+    // Cek Status Resi TRK-XXXX
+    async trackCommission(trackingCode) {
+      const { data, error } = await db
+        .from('commissions')
+        .select('*, works(title)')
+        .eq('tracking_code', trackingCode.toUpperCase())
+        .single();
+
+      if (error) throw error;
+      return data;
     }
-  }
+  };
 
-  cekKoneksiBackend();
+  // Tes otomatis saat halaman dimuat
+  BloxFolioBackend.getAllWorks()
+    .then(works => console.log('Backend BloxFolio aktif! Total karya:', works.length))
+    .catch(err => console.error('Cek konfigurasi:', err.message));
 </script>
 </body>
 </html>
