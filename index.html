@@ -1019,7 +1019,8 @@
   </div>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-
+  
+  <script src="https://unpkg.com"></script>
   <script type="module">
     /* ========================================================================
        1. CONSTANTS, ZERO-TRUST RULES & REALISTIC PRICING
@@ -1111,6 +1112,13 @@
     /* ========================================================================
        3. CLOUD DATABASE & AUTH LAYER (SAFE FALLBACK)
        ======================================================================== */
+        /* ========================================================================
+       3. CLOUD DATABASE & AUTH LAYER (SUPABASE REAL-TIME ADAPTER)
+       ======================================================================== */
+    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_2SrUP1pJyiiR9m67v1I4sg_rYx41spY';
+    const localDocCache = {};
+
     const setConnStatus = (s, label) => {
       cloudStatus = { state: s, label };
       const pill = document.getElementById('footer-conn-pill');
@@ -1120,96 +1128,94 @@
       }
     };
 
-    let fbMods = null;
-    async function initCloud() {
-      const cfg = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-      if (!cfg) {
-        setConnStatus('local', 'Mode Memori Lokal (Tanpa Backend)');
-        return;
-      }
-      try {
-        setConnStatus('connecting', 'Menghubungkan Cloud...');
-        const [appM, authM, fsM] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
-          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
-        ]);
-        fbMods = { ...fsM };
-        appId = typeof __app_id !== 'undefined' ? __app_id : 'bloxfolio-default';
-        const fbApp = appM.initializeApp(cfg);
-        auth = authM.getAuth(fbApp);
-        db = fsM.getFirestore(fbApp);
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await authM.signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await authM.signInAnonymously(auth);
-        }
-        authUser = auth.currentUser;
-        setConnStatus('online', 'Cloud Real-Time Terhubung');
-        subscribeCollections();
-      } catch (_) {
-        db = null;
-        setConnStatus('local', 'Mode Memori Lokal (Offline)');
-      }
-    }
+    function applyCollectionData(colName, rows) {
+      localDocCache[colName] = {};
+      rows.forEach((r) => { localDocCache[colName][r.doc_id] = r.data; });
 
-    function pubCol(name) { return fbMods.collection(db, 'artifacts', appId, 'public', 'data', name); }
-    function pubDoc(name, id) { return fbMods.doc(db, 'artifacts', appId, 'public', 'data', name, id); }
-    function onSnapError() { return () => {}; }
-
-    function subscribeCollections() {
-      if (!db || !fbMods) return;
-      const { onSnapshot } = fbMods;
-      onSnapshot(pubDoc('config', 'studio'), (snap) => {
-        if (snap.exists()) {
-          Object.assign(state.studioConfig, snap.data());
-          applyBrandLogo();
-        }
-        if (currentRoute === 'games' || currentRoute === 'home' || currentRoute === 'commission') renderCurrentRoute(false);
-      }, onSnapError());
-      onSnapshot(pubCol('profiles'), (snap) => {
+      if (colName === 'config' && localDocCache.config.studio) {
+        Object.assign(state.studioConfig, localDocCache.config.studio);
+        applyBrandLogo();
+      } else if (colName === 'profiles') {
         const next = {};
-        snap.docs.forEach((d) => { next[d.id] = { ...d.data(), userId: d.id }; });
+        rows.forEach((r) => { next[r.doc_id] = { ...r.data, userId: r.doc_id }; });
         state.profiles = next;
-      }, onSnapError());
-      onSnapshot(pubCol('works'), (snap) => {
-        state.works = snap.docs.map((d) => ({ ...d.data(), id: d.id }))
+      } else if (colName === 'works') {
+        state.works = rows.map((r) => ({ ...r.data, id: r.doc_id }))
           .sort((a, b) => (Number(b.createdAtMs) || 0) - (Number(a.createdAtMs) || 0));
-        if (currentRoute === 'home' || currentRoute === 'showcase' || currentRoute === 'profile' || currentRoute === 'moderator') renderCurrentRoute(false);
-      }, onSnapError());
-      onSnapshot(pubCol('team'), (snap) => {
-        state.team = snap.docs.map((d) => ({ ...d.data(), userId: d.id }));
-        if (currentRoute === 'team') renderCurrentRoute(false);
-      }, onSnapError());
-      onSnapshot(pubCol('reviews'), (snap) => {
-        state.reviews = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
-        if (currentRoute === 'team') renderCurrentRoute(false);
-      }, onSnapError());
-      onSnapshot(pubCol('mail'), (snap) => {
-        const rawMail = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
-        state.mail = dedupeMailItems(rawMail);
+      } else if (colName === 'team') {
+        state.team = rows.map((r) => ({ ...r.data, userId: r.doc_id }));
+      } else if (colName === 'reviews') {
+        state.reviews = rows.map((r) => ({ ...r.data, id: r.doc_id }));
+      } else if (colName === 'mail') {
+        state.mail = dedupeMailItems(rows.map((r) => ({ ...r.data, id: r.doc_id })));
         updateNavbar();
         const mailDrawer = document.getElementById('drawer-mail');
         if (mailDrawer && mailDrawer.classList.contains('open') && typeof activeMailListRenderer === 'function') {
           activeMailListRenderer();
         }
-      }, onSnapError());
-      onSnapshot(pubCol('reports'), (snap) => {
-        state.reports = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
-        if (currentRoute === 'moderator') renderCurrentRoute(false);
-      }, onSnapError());
-      onSnapshot(pubCol('audit'), (snap) => {
-        state.auditLog = snap.docs.map((d) => ({ ...d.data(), id: d.id }))
+      } else if (colName === 'reports') {
+        state.reports = rows.map((r) => ({ ...r.data, id: r.doc_id }));
+      } else if (colName === 'audit') {
+        state.auditLog = rows.map((r) => ({ ...r.data, id: r.doc_id }))
           .sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
-      }, onSnapError());
+      }
+    }
+
+    async function refreshAllCollections() {
+      if (!db) return;
+      const { data, error } = await db.from('bloxfolio_docs').select('col, doc_id, data');
+      if (error) throw error;
+      const grouped = { config: [], profiles: [], works: [], team: [], reviews: [], mail: [], reports: [], audit: [] };
+      (data || []).forEach((row) => {
+        if (!grouped[row.col]) grouped[row.col] = [];
+        grouped[row.col].push(row);
+      });
+      Object.keys(grouped).forEach((col) => applyCollectionData(col, grouped[col]));
+      renderCurrentRoute(false);
+    }
+
+    async function initCloud() {
+      if (!window.supabase) {
+        setConnStatus('local', 'Mode Memori Lokal (SDK Tidak Termuat)');
+        return;
+      }
+      try {
+        setConnStatus('connecting', 'Menghubungkan Supabase...');
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        await refreshAllCollections();
+
+        db.channel('bloxfolio-realtime')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bloxfolio_docs' }, () => {
+            refreshAllCollections().catch(() => {});
+          })
+          .subscribe();
+
+        setConnStatus('online', 'Supabase Cloud Terhubung');
+      } catch (err) {
+        console.error('Supabase error:', err);
+        db = null;
+        setConnStatus('local', 'Mode Memori Lokal (Offline)');
+      }
     }
 
     async function cloudSet(colName, docId, patch) {
-      if (!db || !fbMods) return;
+      if (!db) return;
       try {
-        await fbMods.setDoc(pubDoc(colName, docId), patch, { merge: true });
-      } catch (_) { /* ignore offline write errors */ }
+        const idStr = String(docId);
+        const prev = (localDocCache[colName] && localDocCache[colName][idStr]) || {};
+        const merged = { ...prev, ...patch };
+        if (!localDocCache[colName]) localDocCache[colName] = {};
+        localDocCache[colName][idStr] = merged;
+
+        await db.from('bloxfolio_docs').upsert(
+          { col: colName, doc_id: idStr, data: merged, updated_at: new Date().toISOString() },
+          { onConflict: 'col,doc_id' }
+        );
+      } catch (err) {
+        console.error('Gagal menyimpan ke Supabase:', err);
+      }
     }
+
     async function logAudit(action) {
       const entry = {
         id: 'A-' + Date.now(), ts: Date.now(),
@@ -3348,119 +3354,5 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootstrap);
     else bootstrap();
   </script>
- <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = 'https://icaoddwfqdjvzuzkpauf.supabase.co/';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_2SrUP1pJyiiR9m67v1I4sg_rYx41spY';
-
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-  const BloxFolioBackend = {
-    // 1. SIGN IN ROBLOX USERID (Simpan/Ambil Profil Kreator)
-    async signInRoblox(userId, username) {
-      const { data: existingUser } = await db
-        .from('profiles')
-        .select('*')
-        .eq('roblox_user_id', userId)
-        .single();
-
-      if (existingUser) return existingUser;
-
-      const { data, error } = await db
-        .from('profiles')
-        .insert([{ roblox_user_id: userId, username: username, role_tier: 'Starter' }])
-        .select()
-        .single();
-
-      if (error) throw error;
-      return data;
-    },
-
-    // 2. POST WORK — ZERO-TRUST UPLOAD (Unggah File & Simpan Karya)
-    async uploadWork({ creatorId, title, description, priceRobux, explorerTree, luauSnippet, file }) {
-      let publicFileUrl = null;
-
-      if (file) {
-        const fileName = `${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
-        const { error: uploadError } = await db.storage
-          .from('bloxfolio-works')
-          .upload(fileName, file);
-
-        if (uploadError) throw uploadError;
-
-        const { data: urlData } = db.storage
-          .from('bloxfolio-works')
-          .getPublicUrl(fileName);
-
-        publicFileUrl = urlData.publicUrl;
-      }
-
-      const { data, error } = await db
-        .from('works')
-        .insert([{
-          creator_id: creatorId,
-          title,
-          description,
-          price_robux: priceRobux || 150,
-          explorer_tree: explorerTree,
-          luau_snippet: luauSnippet,
-          media_urls: publicFileUrl ? [publicFileUrl] : []
-        }])
-        .select()
-        .single();
-
-      if (error) throw error;
-      return data;
-    },
-
-    // Ambil Semua Karya untuk Tampilan Utama
-    async getAllWorks() {
-      const { data, error } = await db
-        .from('works')
-        .select('*, profiles(username, role_tier, is_verified)')
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      return data;
-    },
-
-    // 3. COMMISSION CHECKOUT & TRACKING (Buat Resi TRK-XXXX)
-    async createCommission({ workId, buyerRobloxId, totalRobux }) {
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const trackingCode = `TRK-${randomNum}`;
-
-      const { data, error } = await db
-        .from('commissions')
-        .insert([{
-          tracking_code: trackingCode,
-          work_id: workId,
-          buyer_roblox_id: buyerRobloxId,
-          total_robux: totalRobux
-        }])
-        .select()
-        .single();
-
-      if (error) throw error;
-      return data;
-    },
-
-    // Cek Status Resi TRK-XXXX
-    async trackCommission(trackingCode) {
-      const { data, error } = await db
-        .from('commissions')
-        .select('*, works(title)')
-        .eq('tracking_code', trackingCode.toUpperCase())
-        .single();
-
-      if (error) throw error;
-      return data;
-    }
-  };
-
-  // Tes otomatis saat halaman dimuat
-  BloxFolioBackend.getAllWorks()
-    .then(works => console.log('Backend BloxFolio aktif! Total karya:', works.length))
-    .catch(err => console.error('Cek konfigurasi:', err.message));
-</script>
 </body>
 </html>
