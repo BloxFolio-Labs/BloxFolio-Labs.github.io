@@ -1171,14 +1171,24 @@
       renderCurrentRoute(false);
     }
 
-    async function initCloud() {
-      if (!window.supabase) {
-        setConnStatus('local', 'Mode Memori Lokal (SDK Tidak Termuat)');
-        return;
-      }
+       async function initCloud() {
       try {
         setConnStatus('connecting', 'Menghubungkan Supabase...');
-        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const cdnList = [
+          ['https:', '', 'esm.sh', '@supabase', 'supabase-js@2'].join('/'),
+          ['https:', '', 'cdn.jsdelivr.net', 'npm', '@supabase', 'supabase-js@2', '+esm'].join('/')
+        ];
+        let createClient = window.supabase && window.supabase.createClient;
+        for (const url of cdnList) {
+          if (createClient) break;
+          try {
+            const mod = await import(url);
+            if (mod && mod.createClient) createClient = mod.createClient;
+          } catch (_) {}
+        }
+        if (!createClient) throw new Error('SDK gagal dimuat');
+
+        db = createClient(SUPABASE_URL, SUPABASE_KEY);
         await refreshAllCollections();
 
         db.channel('bloxfolio-realtime')
