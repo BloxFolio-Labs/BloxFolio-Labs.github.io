@@ -3348,5 +3348,23 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootstrap);
     else bootstrap();
   </script>
+  <script src="https://jsdelivr.net"></script>
+<script>
+  const SUPABASE_URL = 'https://icaoddwfqdjvzuzkpauf.supabase.co/rest/v1/';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_2SrUP1pJyiiR9m67v1I4sg_rYx41spY';
+
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  async function cekKoneksiBackend() {
+    const { data, error } = await supabaseClient.from('works').select('*');
+    if (error) {
+      console.error('Koneksi Supabase gagal:', error.message);
+    } else {
+      console.log('Backend BloxFolio terhubung! Jumlah karya:', data.length);
+    }
+  }
+
+  cekKoneksiBackend();
+</script>
 </body>
 </html>
